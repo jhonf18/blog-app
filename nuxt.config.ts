@@ -24,8 +24,10 @@ export default defineNuxtConfig({
     "@nuxtjs/sitemap",
     "@nuxtjs/robots",
     "nuxt-link-checker",
+    "nuxt-icon",
+    "nuxt-svgo",
   ],
-  css: ["~/assets/css/main.css"],
+  css: ["~/assets/css/main.css", "~/assets/css/button.css"],
   postcss: {
     plugins: {
       tailwindcss: {},
@@ -35,6 +37,9 @@ export default defineNuxtConfig({
   auth: {
     baseURL: process.env.BASE_API_URL,
     provider: authConfigProvider as any,
+    globalAppMiddleware: {
+      isEnabled: true,
+    },
   },
   tiptap: {
     prefix: "Tiptap",

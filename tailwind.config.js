@@ -41,6 +41,23 @@ module.exports = {
       blue: colors.blue,
     },
     extend: {
+      colors: {
+        primary: {
+          light: "#4f5559",
+          DEFAULT: "#393e41",
+          dark: "#2c3032",
+        },
+        secondary: {
+          light: "#fe634b",
+          DEFAULT: "#e94f37",
+          dark: "#d43e26",
+        },
+        tertiary: {
+          light: "#f5f6ec",
+          DEFAULT: "#f6f7eb",
+          dark: "#d9d9d5",
+        },
+      },
       fontFamily: {
         sans: FONTS,
         serif: FONTS,

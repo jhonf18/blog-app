@@ -6,6 +6,9 @@ export const authConfigProvider = {
     signOut: { path: "/auth/logout", method: "post" },
     getSession: { path: "/auth/user", method: "get" },
   },
+  pages: {
+    login: "/auth/login",
+  },
   token: {
     signInResponseTokenPointer: "/result/data/token",
     maxAgeInSeconds: 60 * 60 * 12,

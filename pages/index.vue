@@ -138,4 +138,6 @@ onBeforeUnmount(() => {
     unref(editor)?.destroy();
   }
 });
+
+definePageMeta({ auth: false });
 </script>

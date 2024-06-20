@@ -1,13 +1,29 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import type Toast from "~/components/common/Toast.vue";
+import { useAppInformationStore } from "~/stores/useAppInformationStore";
 
+definePageMeta({
+  auth: {
+    auth: false,
+    navigateAuthenticatedTo: "/",
+  },
+});
+
+const route = useRoute();
 const { signIn } = useAuth();
 const email = ref("");
 const password = ref("");
 const loading = ref(false);
 const toastComponentRef = ref<InstanceType<typeof Toast> | null>(null);
 const toastText = ref("");
+const showAlert = ref(false);
+
+const store = useAppInformationStore();
+
+if (route.query.from === "register") {
+  showAlert.value = true;
+}
 
 const handleSubmit = async () => {
   loading.value = true;
@@ -39,6 +55,15 @@ const handleSubmit = async () => {
     <div
       class="w-full max-w-sm p-4 bg-white border border-gray-200 rounded-lg shadow sm:p-6 md:p-8"
     >
+      <Alert v-if="showAlert">
+        <span v-if="!store.user.email || store.user.email.length < 3">
+          Now login to your account.
+        </span>
+        <span v-else
+          >Login to your account. Remember that your email is:
+          {{ store.getUserEmail }}</span
+        >
+      </Alert>
       <form class="space-y-6" @submit.prevent="handleSubmit">
         <h5 class="text-xl font-semibold text-gray-900">Sign in</h5>
         <div>

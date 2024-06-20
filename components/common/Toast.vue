@@ -1,15 +1,9 @@
 <template>
-  <div
-    v-if="visible"
-    class="toast-wraper"
-    :class="`toast-${toastContent.type}`"
-  >
+  <div v-if="visible" class="toast-wraper" :class="`toast-${type}`">
     <div class="content" :class="{ 'show-toast': visible }">
       <div class="mr-2">
-        <SvgoWarning
-          v-if="toastContent.type === 'warning'"
-          class="toast-icon"
-        />
+        <SvgoWarning v-if="type === 'warning'" class="toast-icon" />
+        <SvgoSuccess v-if="type === 'success'" class="toast-icon" />
       </div>
       <span class="mr-2 text-sm w-56 max-w-56">
         {{ text }}

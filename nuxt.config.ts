@@ -6,6 +6,11 @@ import metadataStatic from "./utils/metadata/metadataStatic";
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   devtools: { enabled: true },
+  runtimeConfig: {
+    public: {
+      apiBaseUrl: process.env.BASE_API_URL,
+    },
+  },
   app: {
     head: {
       title: metadata.tags.title,
@@ -26,6 +31,7 @@ export default defineNuxtConfig({
     "nuxt-link-checker",
     "nuxt-icon",
     "nuxt-svgo",
+    "@pinia/nuxt",
   ],
   css: ["~/assets/css/main.css", "~/assets/css/button.css"],
   postcss: {
@@ -48,5 +54,8 @@ export default defineNuxtConfig({
     url: process.env.BASE_APP_URL,
     name: metadata.tags.title,
     trailingSlash: true,
+  },
+  pinia: {
+    storesDirs: ["./stores/**"],
   },
 });

@@ -121,6 +121,8 @@
       </button>
     </div>
     <TiptapEditorContent :editor="editor" />
+
+    <NuxtLink to="/admin/posts" class="link">Posts</NuxtLink>
   </div>
 </template>
 

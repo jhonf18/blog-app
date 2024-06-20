@@ -1,17 +1,82 @@
 <script lang="ts" setup>
-definePageMeta({ auth: false });
+import type Toast from "~/components/common/Toast.vue";
+import { useAppInformationStore } from "~/stores/useAppInformationStore";
+
+definePageMeta({
+  auth: {
+    auth: false,
+    navigateAuthenticatedTo: "/",
+  },
+});
+
+const { $api } = useNuxtApp();
 
 const name = ref("");
 const email = ref("");
 const password = ref("");
 const loading = ref(false);
+const toastText = ref("");
+const toastComponentRef = ref<InstanceType<typeof Toast> | null>(null);
+const toastType = ref("warning");
 
-const handleSubmit = () => {
+const store = useAppInformationStore();
+
+const resetForm = () => {
+  name.value = "";
+  email.value = "";
+  password.value = "";
+};
+
+const handleSubmit = async () => {
   loading.value = true;
+  const { data: user, error } = await $api.authentication.registerUser(
+    {
+      server: false,
+    },
+    {
+      name: name.value,
+      email: email.value,
+      password: password.value,
+    }
+  );
+
+  if (error) {
+    if (error.value && error.value.data) {
+      toastText.value = error.value.data.error.message;
+    } else {
+      toastText.value = "Error to create user. Please try again.";
+    }
+
+    toastComponentRef.value!.show();
+    loading.value = false;
+  }
+
+  if (user.value?.success) {
+    toastText.value = "User created successfully! Now login to your account.";
+    toastType.value = "success";
+    toastComponentRef.value!.show();
+
+    loading.value = false;
+
+    resetForm();
+
+    store.updateUser({
+      name: user.value?.result.data.user.name,
+      email: user.value?.result.data.user.email,
+    });
+
+    setTimeout(() => {
+      navigateTo({
+        path: "/auth/login",
+        query: {
+          from: "register",
+        },
+      });
+    }, 3000);
+  }
 };
 </script>
 
-// TODO: Create the repositories
 <template>
   <div class="flex justify-center items-center min-h-full-4rem">
     <div
@@ -82,4 +147,7 @@ const handleSubmit = () => {
       </form>
     </div>
   </div>
+  <Teleport to="body">
+    <Toast :type="toastType" ref="toastComponentRef" :text="toastText" />
+  </Teleport>
 </template>

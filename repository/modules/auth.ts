@@ -5,6 +5,7 @@ import type { AsyncDataOptions } from "#app";
 // locals
 import FetchFactory from "../factory";
 import type { IError, IUserInput } from "./types";
+import type { IErrorFetchData } from "~/types/IError";
 
 type IUser = {
   id: number;
@@ -32,7 +33,10 @@ class AuthModule extends FetchFactory {
     asyncDataOptions?: AsyncDataOptions<IUserResponse>,
     params?: IUserInput
   ) {
-    return useAsyncData<IUserResponse, IError>(
+    const { data, pending, error, refresh, clear } = await useAsyncData<
+      IUserResponse,
+      IError
+    >(
       "user",
       () => {
         const fetchOptions: FetchOptions<"json"> = {
@@ -49,6 +53,30 @@ class AuthModule extends FetchFactory {
       },
       asyncDataOptions
     );
+
+    let errorApp: IErrorFetchData | null = null;
+
+    if (error) {
+      errorApp = {
+        code: "SERVER_INTERNAL_ERROR",
+        message: "Error to processing request. Please try again.",
+        statusCode: 500,
+      };
+      if (error.value && error.value.data) {
+        errorApp.message = error.value.data.error.message;
+        errorApp.code = error.value.data.error.code;
+        errorApp.statusCode = error.value.data.error.statusCode;
+      }
+    }
+
+    return {
+      data,
+      pending,
+      error: errorApp,
+      refresh,
+      clear,
+      completeError: error,
+    };
   }
 }
 

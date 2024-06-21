@@ -12,9 +12,13 @@ definePageMeta({
 
 const route = useRoute();
 const { signIn } = useAuth();
-const email = ref("");
-const password = ref("");
-const loading = ref(false);
+
+let userInput = reactive({
+  email: "",
+  password: "",
+});
+
+const processingRequest = ref(false);
 const toastComponentRef = ref<InstanceType<typeof Toast> | null>(null);
 const toastText = ref("");
 const showAlert = ref(false);
@@ -26,21 +30,15 @@ if (route.query.from === "register") {
 }
 
 const handleSubmit = async () => {
-  loading.value = true;
+  processingRequest.value = true;
   toastComponentRef.value!.hide();
   try {
-    await signIn(
-      {
-        email: email.value,
-        password: password.value,
-      },
-      {
-        callbackUrl: "/",
-        external: true,
-      }
-    );
+    await signIn(userInput, {
+      callbackUrl: "/",
+      external: true,
+    });
   } catch (error: any) {
-    loading.value = false;
+    processingRequest.value = false;
     if (error.data && error.data.error)
       toastText.value = error.data.error.message;
     else toastText.value = "Error to login. Please try again.";
@@ -76,9 +74,9 @@ const handleSubmit = async () => {
             type="email"
             name="email"
             id="email"
-            v-model="email"
+            v-model="userInput.email"
             class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5"
-            placeholder="name@company.com"
+            placeholder="sheldon@cooper.com"
             required
           />
         </div>
@@ -92,7 +90,7 @@ const handleSubmit = async () => {
             type="password"
             name="password"
             id="password"
-            v-model="password"
+            v-model="userInput.password"
             placeholder="••••••••"
             class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5"
             required
@@ -117,7 +115,7 @@ const handleSubmit = async () => {
           variant="secondary"
           type="submit"
           size="block"
-          :loading="loading"
+          :loading="processingRequest"
         >
           Login to your account
         </Button>

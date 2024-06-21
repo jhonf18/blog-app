@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import type Toast from "~/components/common/Toast.vue";
 import { useAppInformationStore } from "~/stores/useAppInformationStore";
+import type { IToast } from "~/types/components/IToast";
 
 definePageMeta({
   auth: {
@@ -11,52 +12,45 @@ definePageMeta({
 
 const { $api } = useNuxtApp();
 
-const name = ref("");
-const email = ref("");
-const password = ref("");
-const loading = ref(false);
-const toastText = ref("");
-const toastComponentRef = ref<InstanceType<typeof Toast> | null>(null);
-const toastType = ref("warning");
+let userInput = reactive({
+  name: "",
+  email: "",
+  password: "",
+});
+
+const processingRequest = ref(false);
+const toast = reactive<IToast>({
+  text: "",
+  type: "warning",
+});
+const toastRef = ref<InstanceType<typeof Toast> | null>(null);
 
 const store = useAppInformationStore();
 
 const resetForm = () => {
-  name.value = "";
-  email.value = "";
-  password.value = "";
+  userInput = {
+    name: "",
+    email: "",
+    password: "",
+  };
 };
 
 const handleSubmit = async () => {
-  loading.value = true;
+  processingRequest.value = true;
   const { data: user, error } = await $api.authentication.registerUser(
     {
       server: false,
     },
-    {
-      name: name.value,
-      email: email.value,
-      password: password.value,
-    }
+    userInput
   );
 
-  if (error) {
-    if (error.value && error.value.data) {
-      toastText.value = error.value.data.error.message;
-    } else {
-      toastText.value = "Error to create user. Please try again.";
-    }
-
-    toastComponentRef.value!.show();
-    loading.value = false;
-  }
+  if (error) toast.text = error.message;
 
   if (user.value?.success) {
-    toastText.value = "User created successfully! Now login to your account.";
-    toastType.value = "success";
-    toastComponentRef.value!.show();
+    const TOAST_TIMEOUT = 3;
 
-    loading.value = false;
+    toast.text = "User created successfully! Now login to your account.";
+    toast.type = "success";
 
     resetForm();
 
@@ -72,8 +66,11 @@ const handleSubmit = async () => {
           from: "register",
         },
       });
-    }, 3000);
+    }, TOAST_TIMEOUT * 1000);
   }
+
+  toastRef.value!.show();
+  processingRequest.value = false;
 };
 </script>
 
@@ -91,7 +88,7 @@ const handleSubmit = async () => {
           <input
             type="name"
             name="name"
-            v-model="name"
+            v-model="userInput.name"
             id="name"
             class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5"
             placeholder="Sheldon Cooper"
@@ -107,7 +104,7 @@ const handleSubmit = async () => {
           <input
             type="email"
             name="email"
-            v-model="email"
+            v-model="userInput.email"
             id="email"
             class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5"
             placeholder="sheldon@cooper.com"
@@ -123,7 +120,7 @@ const handleSubmit = async () => {
           <input
             type="password"
             name="password"
-            v-model="password"
+            v-model="userInput.password"
             id="password"
             placeholder="••••••••"
             class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5"
@@ -134,7 +131,7 @@ const handleSubmit = async () => {
           variant="secondary"
           type="submit"
           size="block"
-          :loading="loading"
+          :loading="processingRequest"
         >
           Create an account
         </Button>
@@ -148,6 +145,6 @@ const handleSubmit = async () => {
     </div>
   </div>
   <Teleport to="body">
-    <Toast :type="toastType" ref="toastComponentRef" :text="toastText" />
+    <Toast :type="toast.type" ref="toastRef" :text="toast.text" />
   </Teleport>
 </template>

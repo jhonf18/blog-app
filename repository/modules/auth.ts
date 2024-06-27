@@ -4,21 +4,8 @@ import type { AsyncDataOptions } from "#app";
 
 // locals
 import FetchFactory from "../factory";
-import type { IError, IUserInput } from "./types";
-import type { IErrorFetchData } from "~/types/IError";
-
-type IUser = {
-  id: number;
-  name: string;
-  email: string;
-  avatar: string;
-  editor: boolean;
-};
-
-type IUserResponse = {
-  success: boolean;
-  result: { data: { user: IUser; token: string }; status_code: number };
-};
+import type { IErrorFetchData, IErrorFetchingData } from "~/types/IError";
+import type { IUserInput, IUserResponse } from "./types/auth";
 
 class AuthModule extends FetchFactory {
   private RESOURCE = "/auth";
@@ -35,7 +22,7 @@ class AuthModule extends FetchFactory {
   ) {
     const { data, pending, error, refresh, clear } = await useAsyncData<
       IUserResponse,
-      IError
+      IErrorFetchingData
     >(
       "user",
       () => {

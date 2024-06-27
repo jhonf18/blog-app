@@ -1,5 +1,7 @@
 # Frontend of my personal blog
 
+<!-- TODO: Write the observation related to yarnrc.yml file, add titap-dependecy -->
+
 This is the Frontend of my personal blog server. It is built with Nuxt 3.
 
 <!-- version -->

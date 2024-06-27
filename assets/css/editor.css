@@ -1,0 +1,186 @@
+/* TODO: Refactor code, change styles for task list, ul-ol list images and editor-view */
+.editor-container {
+  @apply max-w-6xl mx-auto mb-4 sticky;
+
+  .editor-buttons {
+    @apply flex items-center justify-between w-full px-2 py-2 border-x border-t rounded-t bg-primary-light text-white;
+
+    .is-active {
+      @apply bg-gray-100 font-bold p-1 rounded-sm text-black;
+    }
+
+    button {
+      @apply hover:bg-gray-50 hover:text-gray-800 p-1 rounded-sm transition-all duration-100;
+    }
+  }
+
+  .bubble-menu-button {
+    @apply mr-2 hover:bg-primary-light w-6 h-6 text-lg leading-4 rounded;
+  }
+}
+
+.tiptap {
+  :first-child {
+    margin-top: 0;
+  }
+
+  code {
+    @apply bg-gray-200 rounded-md text-gray-700 px-1 py-1 text-sm;
+    font-family: "monospace";
+  }
+
+  pre {
+    @apply bg-gray-600 rounded-md text-white px-3 py-4 mt-3;
+
+    code {
+      @apply text-sm p-0;
+      background: none;
+      color: inherit;
+
+      .hljs-comment,
+      .hljs-quote {
+        color: #999999;
+      }
+
+      .hljs-variable,
+      .hljs-template-variable,
+      .hljs-attribute,
+      .hljs-tag,
+      .hljs-name,
+      .hljs-regexp,
+      .hljs-link,
+      .hljs-name,
+      .hljs-selector-id,
+      .hljs-selector-class {
+        color: #f2777a;
+      }
+
+      .hljs-number,
+      .hljs-meta,
+      .hljs-built_in,
+      .hljs-builtin-name,
+      .hljs-literal,
+      .hljs-type,
+      .hljs-params {
+        color: #f99157;
+      }
+
+      .hljs-string,
+      .hljs-symbol,
+      .hljs-bullet {
+        color: #99cc99;
+      }
+
+      .hljs-title,
+      .hljs-section {
+        color: #ffcc66;
+      }
+
+      .hljs-keyword,
+      .hljs-selector-tag {
+        color: #6699cc;
+      }
+
+      .hljs-emphasis {
+        font-style: italic;
+      }
+
+      .hljs-strong {
+        font-weight: 700;
+      }
+    }
+  }
+
+  blockquote {
+    @apply border-l-4 border-secondary-light pl-4 my-4;
+  }
+
+  ul,
+  ol {
+    @apply px-3 my-3 ml-3 mr-2;
+  }
+
+  ul {
+    @apply list-disc;
+
+    ul {
+      list-style-type: circle;
+    }
+  }
+
+  ol {
+    @apply list-decimal;
+
+    ol {
+      list-style-type: decimal;
+    }
+  }
+
+  img {
+    @apply block h-auto my-6 w-full;
+
+    &.ProseMirror-selectednode {
+      @apply outline-1 outline-secondary-light;
+    }
+  }
+
+  ul[data-type="taskList"] {
+    @apply list-none ml-0 p-0;
+
+    li {
+      @apply flex items-center;
+
+      > label {
+        @apply flex-auto mr-2;
+        user-select: none;
+      }
+
+      > div {
+        @apply flex-auto;
+      }
+    }
+
+    input[type="checkbox"] {
+      @apply cursor-pointer;
+    }
+
+    ul[data-type="taskList"] {
+      @apply m-0;
+    }
+  }
+
+  .Tiptap-mathematics-editor {
+    @apply bg-gray-500 text-white font-mono py-1 px-1 rounded-sm;
+  }
+
+  .Tiptap-mathematics-render {
+    @apply px-0.5;
+
+    &--editable {
+      @apply cursor-pointer transition-colors duration-200;
+
+      &:hover {
+        @apply bg-gray-100;
+      }
+    }
+  }
+
+  .Tiptap-mathematics-editor,
+  .Tiptap-mathematics-render {
+    @apply rounded-sm inline-block;
+  }
+
+  p.is-editor-empty:first-child::before {
+    @apply text-gray-500;
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    pointer-events: none;
+  }
+}
+
+.editor-view {
+  img {
+    @apply rounded;
+  }
+}

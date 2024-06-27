@@ -1,23 +1,25 @@
 <template>
-  <div v-if="visible" class="toast-wraper" :class="`toast-${type}`">
-    <div class="content" :class="{ 'show-toast': visible }">
-      <div class="mr-2">
-        <SvgoWarning v-if="type === 'warning'" class="toast-icon" />
-        <SvgoSuccess v-if="type === 'success'" class="toast-icon" />
+  <Teleport to="body">
+    <div v-if="visible" class="toast-wraper" :class="`toast-${type}`">
+      <div class="content" :class="{ 'show-toast': visible }">
+        <div class="mr-2">
+          <SvgoWarning v-if="type === 'warning'" class="toast-icon" />
+          <SvgoSuccess v-if="type === 'success'" class="toast-icon" />
+        </div>
+        <span class="mr-2 text-sm w-56 max-w-56">
+          {{ text }}
+        </span>
+        <button
+          class="button-close"
+          type="button"
+          aria-label="Cerrar notificación"
+          @click="hide"
+        >
+          <SvgoClose width="20" :style="{ color: 'transparent' }"></SvgoClose>
+        </button>
       </div>
-      <span class="mr-2 text-sm w-56 max-w-56">
-        {{ text }}
-      </span>
-      <button
-        class="button-close"
-        type="button"
-        aria-label="Cerrar notificación"
-        @click="hide"
-      >
-        <SvgoClose width="20" :style="{ color: 'transparent' }"></SvgoClose>
-      </button>
     </div>
-  </div>
+  </Teleport>
 </template>
 
 <script lang="ts" setup>

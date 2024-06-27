@@ -33,7 +33,11 @@ export default defineNuxtConfig({
     "nuxt-svgo",
     "@pinia/nuxt",
   ],
-  css: ["~/assets/css/main.css", "~/assets/css/button.css"],
+  css: [
+    "~/assets/css/main.css",
+    "~/assets/css/button.css",
+    "~/assets/css/editor.css",
+  ],
   postcss: {
     plugins: {
       tailwindcss: {},

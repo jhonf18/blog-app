@@ -46,6 +46,8 @@ const handleSubmit = async () => {
     toastComponentRef.value!.show();
   }
 };
+
+// TODO: Add functionality of remember me
 </script>
 
 <template>
@@ -128,7 +130,5 @@ const handleSubmit = async () => {
       </form>
     </div>
   </div>
-  <Teleport to="body">
-    <Toast type="warning" ref="toastComponentRef" :text="toastText" />
-  </Teleport>
+  <Toast type="warning" ref="toastComponentRef" :text="toastText" />
 </template>

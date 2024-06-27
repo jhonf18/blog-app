@@ -69,8 +69,8 @@ const handleSubmit = async () => {
     }, TOAST_TIMEOUT * 1000);
   }
 
-  toastRef.value!.show();
   processingRequest.value = false;
+  toastRef.value!.show();
 };
 </script>
 
@@ -144,7 +144,5 @@ const handleSubmit = async () => {
       </form>
     </div>
   </div>
-  <Teleport to="body">
-    <Toast :type="toast.type" ref="toastRef" :text="toast.text" />
-  </Teleport>
+  <Toast :type="toast.type" ref="toastRef" :text="toast.text" />
 </template>

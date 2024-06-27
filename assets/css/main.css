@@ -4,7 +4,7 @@
 
 body {
   font-family: "Montserrat";
-  @apply text-gray-800 bg-gray-50;
+  @apply text-gray-800 bg-gray-50 bg-opacity-50;
 }
 
 body::-webkit-scrollbar {
@@ -28,4 +28,28 @@ input[type="search"]::-webkit-search-results-decoration {
 
 .link {
   @apply text-blue-700 hover:underline;
+}
+
+h1 {
+  @apply text-3xl font-semibold;
+}
+
+h2 {
+  @apply text-2xl font-semibold;
+}
+
+h3 {
+  @apply text-xl font-semibold;
+}
+
+h4 {
+  @apply text-lg font-semibold;
+}
+
+h5 {
+  @apply text-base font-semibold;
+}
+
+h6 {
+  @apply text-sm font-semibold;
 }

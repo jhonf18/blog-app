@@ -2,6 +2,7 @@
 
 import colors from "tailwindcss/colors";
 
+// TODO: Fix de fonts, use different fonts for different styles
 const FONTS = [
   "Montserrat",
   "ui-sans-serif",
@@ -67,6 +68,13 @@ module.exports = {
       },
       minHeight: {
         "full-4rem": "calc(100vh - 4rem)",
+      },
+      maxHeight: {
+        "1rem": "calc(100vh - 1rem)",
+        "4rem": "calc(100vh - 4rem)",
+      },
+      width: {
+        "full-1rem": "calc(100% - 1rem)",
       },
     },
   },

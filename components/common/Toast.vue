@@ -4,7 +4,10 @@
       <div class="content" :class="{ 'show-toast': visible }">
         <div class="mr-2">
           <SvgoWarning v-if="type === 'warning'" class="toast-icon" />
-          <SvgoSuccess v-if="type === 'success'" class="toast-icon" />
+          <SvgoSuccess
+            v-if="type === 'success' || type === 'danger'"
+            class="toast-icon"
+          />
         </div>
         <span class="mr-2 text-sm w-56 max-w-56">
           {{ text }}

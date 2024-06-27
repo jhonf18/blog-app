@@ -8,7 +8,7 @@ export interface IInputProps {
   label: string;
   size?: "sm" | "md" | "lg";
   disabled?: boolean;
-  name: string;
+  name?: string;
 }
 
 export interface IInputEmits {

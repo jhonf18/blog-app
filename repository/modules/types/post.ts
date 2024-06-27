@@ -3,8 +3,9 @@ export type ICreatePostInput = {
   title: string;
   content: string;
   ogImage: string;
-  metadata: string;
+  metadataDescription: string;
   slug: string;
+  tags: string[];
 };
 
 export type IPost = {
@@ -14,7 +15,8 @@ export type IPost = {
   ogImage: string;
   content: string;
   slug: string;
-  metadata: string;
+  metadataDescription: string;
+  tags: string[];
   createdAt: string;
 };
 

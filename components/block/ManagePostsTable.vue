@@ -43,12 +43,12 @@ const onCloseModalDelete = () => {
       <tr class="border-b" v-for="post in posts" :key="post.id">
         <th
           scope="row"
-          class="py-4 font-medium text-gray-900 whitespace-nowrap"
+          class="py-4 font-medium text-gray-900 whitespace-pre-wrap"
         >
           {{ post.title }}
         </th>
         <td class="py-4 text-gray-900">
-          {{ post.metadata }}
+          {{ post.tags.join(", ") }}
         </td>
         <td class="py-4 text-gray-900">
           {{ formatDate(post.createdAt) }}

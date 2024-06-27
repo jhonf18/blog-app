@@ -9,7 +9,13 @@ const emit = defineEmits<Emits>();
 const classes =
   "prose prose-sm sm:prose-base lg:prose-lg xl:prose-2xl focus:outline-none";
 
-const { editor } = useEditorApp(() => props.modelValue, emit, "", classes);
+const { editor } = useEditorApp(
+  () => props.modelValue,
+  emit,
+  "",
+  classes,
+  false
+);
 
 onBeforeMount(() => {
   unref(editor)?.destroy();

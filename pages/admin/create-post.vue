@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type Toast from "~/components/common/Toast.vue";
+
 const { $api } = useNuxtApp();
 
 const itemsBreadcrumb = reactive([
@@ -11,32 +13,52 @@ const defaultDataPostInput = {
   title: "",
   slug: "",
   ogImage: "",
-  metadata: "",
+  metadataDescription: "",
   content: '<h1 style="text-align: center">Blog title ...</h1>',
-  tags: [],
   tagsText: "",
   visible: false,
 };
 
 let postInput = reactive(defaultDataPostInput);
 
+const tags = computed(() =>
+  postInput.tagsText.split(",").map((tag) => tag.trim())
+);
+
+const toast = reactive({
+  text: "",
+  type: "warning",
+});
+const toastRef = ref<InstanceType<typeof Toast> | null>(null);
+
+const processingRequest = ref(false);
+
 const createPost = async () => {
+  if (processingRequest.value) return;
+
   const { post, error } = await $api.postCreateModule.createPost(
     {
       server: false,
     },
-    postInput
+    { ...postInput, tags: tags.value }
   );
 
+  processingRequest.value = true;
+
   if (error) {
-    // TODO: Handler error
-    return;
+    toast.text = error.message;
+    toast.type = "error";
   }
 
-  if (post) {
+  if (post.value) {
     resetInput();
+    toast.text = "Post created successfully!";
+    toast.type = "success";
     navigateTo("/admin/manage-posts");
   }
+
+  toastRef.value?.show();
+  processingRequest.value = false;
 };
 
 const resetInput = () => {
@@ -90,9 +112,9 @@ const resetInput = () => {
               label="Write a short description for the post"
               type="url"
               inputId="input-metadata-create-post"
-              placeholder="Write a description for the post, this will be used for improve SEO"
+              placeholder="Write a description for the post"
               size="md"
-              v-model="postInput.metadata"
+              v-model="postInput.metadataDescription"
             >
             </Input>
           </div>
@@ -110,7 +132,7 @@ const resetInput = () => {
         <div class="grid grid-cols-2 gap-3 gap-y-4">
           <div>
             <Input
-              label="Write keywords for the post"
+              label="Type the keywords for the post, separated by commas"
               type="text"
               inputId="input-tags-create-post"
               placeholder="Weak topology, algebraic topology, ..."
@@ -121,9 +143,15 @@ const resetInput = () => {
           </div>
         </div>
         <div class="flex flex-row-reverse mt-5">
-          <Button variant="secondary" @click="createPost"> Create post </Button>
+          <Button
+            :loading="processingRequest"
+            variant="secondary"
+            @click="createPost"
+            >Create post</Button
+          >
         </div>
       </div>
     </main>
   </div>
+  <Toast ref="toastRef" :text="toast.text" :type="toast.type"></Toast>
 </template>

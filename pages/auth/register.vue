@@ -36,6 +36,7 @@ const resetForm = () => {
 };
 
 const handleSubmit = async () => {
+  if (processingRequest.value) return;
   processingRequest.value = true;
   const { data: user, error } = await $api.authentication.registerUser(
     {
@@ -47,7 +48,7 @@ const handleSubmit = async () => {
   if (error) toast.text = error.message;
 
   if (user.value?.success) {
-    const TOAST_TIMEOUT = 3;
+    const NAVIGATE_TO_TIMEOUT = 3;
 
     toast.text = "User created successfully! Now login to your account.";
     toast.type = "success";
@@ -66,7 +67,7 @@ const handleSubmit = async () => {
           from: "register",
         },
       });
-    }, TOAST_TIMEOUT * 1000);
+    }, NAVIGATE_TO_TIMEOUT * 1000);
   }
 
   processingRequest.value = false;

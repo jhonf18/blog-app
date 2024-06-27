@@ -15,6 +15,7 @@
           :required="required"
           :disabled="disabled"
           :type="type"
+          :name="name"
           :placeholder="placeholder"
           class="px-4 border border-gray-300 w-full rounded focus:outline-none focus:border-gray-400"
           :class="{
@@ -32,6 +33,7 @@
       <div class="flex w-full">
         <label class="w-full">
           <input
+            :name="name"
             :id="inputId"
             :value="modelValue"
             :disabled="disabled"
@@ -67,6 +69,7 @@ const {
   required,
   size,
   disabled,
+  name,
 } = withDefaults(defineProps<IInputProps>(), {
   label: "",
   autocomplete: "on",
@@ -75,6 +78,7 @@ const {
   required: false,
   size: "md",
   disabled: false,
+  name: "input-name",
 });
 
 const emit = defineEmits<IInputEmits>();

@@ -1,4 +1,3 @@
-// TODO: Write tag types
 export type ICreatePostInput = {
   title: string;
   content: string;
@@ -18,19 +17,4 @@ export type IPost = {
   metadataDescription: string;
   tags: string[];
   createdAt: string;
-};
-
-export type ICreatePostResponse = {
-  success: boolean;
-  result: { data: IPost; status_code: number };
-};
-
-export type IGetAllPostsResponse = {
-  success: boolean;
-  result: { data: IPost[]; status_code: number };
-};
-
-export type IGetPostBySlugResponse = {
-  success: boolean;
-  result: { data: IPost; status_code: number };
 };

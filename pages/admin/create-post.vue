@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type Toast from "~/components/common/Toast.vue";
 
-const { $api } = useNuxtApp();
+const { createPost } = useFetchPost();
 
 const itemsBreadcrumb = reactive([
   { name: "Home", to: "/" },
@@ -33,24 +33,17 @@ const toastRef = ref<InstanceType<typeof Toast> | null>(null);
 
 const processingRequest = ref(false);
 
-const createPost = async () => {
+const onCreatePost = async () => {
   if (processingRequest.value) return;
 
-  const { post, error } = await $api.postCreateModule.createPost(
-    {
-      server: false,
-    },
-    { ...postInput, tags: tags.value }
-  );
+  const { post, error } = await createPost({ ...postInput, tags: tags.value });
 
   processingRequest.value = true;
 
   if (error) {
     toast.text = error.message;
     toast.type = "error";
-  }
-
-  if (post.value) {
+  } else if (post.value) {
     resetInput();
     toast.text = "Post created successfully!";
     toast.type = "success";
@@ -146,7 +139,7 @@ const resetInput = () => {
           <Button
             :loading="processingRequest"
             variant="secondary"
-            @click="createPost"
+            @click="onCreatePost"
             >Create post</Button
           >
         </div>

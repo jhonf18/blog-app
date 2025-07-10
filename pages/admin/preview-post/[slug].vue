@@ -1,16 +1,16 @@
 <script setup lang="ts">
+const route = useRoute();
+const { getPostBySlug } = useFetchPost();
+
 const itemsBreadcrumb = reactive([
   { name: "Home", to: "/" },
   { name: "Manage posts", to: "/admin/manage-posts" },
   { name: "Preview", current: true, to: "/" },
 ]);
 
-const route = useRoute();
-const { $api } = useNuxtApp();
-const { post, error } = await $api.postGetModule.getPostBySlug(
-  {},
-  route.params.slug as string
-);
+let { post } = await getPostBySlug(route.params.slug as string, {
+  server: true,
+});
 </script>
 <template>
   <div class="px-5">

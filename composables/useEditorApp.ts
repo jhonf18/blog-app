@@ -8,7 +8,7 @@ import { Subscript as SubscriptTiptap } from "@tiptap/extension-subscript";
 import { Superscript as SuperscriptTiptap } from "@tiptap/extension-superscript";
 import { Typography as TypographyTiptap } from "@tiptap/extension-typography";
 import { TextAlign as TextAlignTiptap } from "@tiptap/extension-text-align";
-import { Mathematics as MathematicsTiptap } from "@tiptap-pro/extension-mathematics";
+import { Mathematics as MathematicsTiptap } from "@tiptap/extension-mathematics";
 import { Link as LinkTiptap } from "@tiptap/extension-link";
 import { Placeholder as PlaceholderTiptap } from "@tiptap/extension-placeholder";
 import { CodeBlockLowlight as CodeBlockLowlightTiptap } from "@tiptap/extension-code-block-lowlight";

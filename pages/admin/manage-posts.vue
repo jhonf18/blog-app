@@ -22,8 +22,9 @@
 <script setup lang="ts">
 definePageMeta({ middleware: "editor-auth" });
 
-const { $api } = useNuxtApp();
-let { error, posts } = await $api.postGetModule.getAllPosts();
+const { getAllPosts } = useFetchPost();
+
+let { error, posts } = await getAllPosts({ server: true }, true);
 
 if (error) {
   posts = [];

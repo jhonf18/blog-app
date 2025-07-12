@@ -2,15 +2,15 @@
 const route = useRoute();
 const { getPostBySlug } = useFetchPost();
 
-const itemsBreadcrumb = reactive([
-  { name: "Home", to: "/" },
-  { name: "Manage posts", to: "/admin/manage-posts" },
-  { name: "Preview", current: true, to: "/" },
-]);
-
 let { post } = await getPostBySlug(route.params.slug as string, {
   server: true,
 });
+
+const itemsBreadcrumb = reactive([
+  { name: "Home", to: "/" },
+  { name: "Manage posts", to: "/admin/manage-posts" },
+  { name: `${post.value?.title}`, current: true, to: "/" },
+]);
 </script>
 <template>
   <div class="px-5">

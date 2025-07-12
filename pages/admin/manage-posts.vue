@@ -13,25 +13,79 @@
         <ManagePostsTable
           :posts="posts"
           @delete-post="onDeletePost"
+          @set-visibility="onSetVisibilityPost"
         ></ManagePostsTable>
       </div>
     </main>
   </div>
+  <Toast ref="toastRef" :text="toast.text" :type="toast.type"></Toast>
 </template>
 
 <script setup lang="ts">
+import type Toast from "~/components/common/Toast.vue";
+
 definePageMeta({ middleware: "editor-auth" });
 
-const { getAllPosts } = useFetchPost();
+const { getAllPosts, deletePost, setVisibility } = useFetchPost();
 
-let { error, posts } = await getAllPosts({ server: true }, true);
+const { error, posts } = await getAllPosts({ server: true });
 
 if (error) {
-  posts = [];
+  posts.value = [];
 }
 
-const onDeletePost = (postId: string) => {
-  console.log("Delete post with id:", postId);
-  // posts = posts.filter((post) => post.id !== postId);
+const toast = reactive({
+  text: "",
+  type: "warning",
+});
+const toastRef = ref<InstanceType<typeof Toast> | null>(null);
+const processingRequest = ref(false);
+
+// TODO: Add screen loader when the request is processing
+const onDeletePost = async (postId: string) => {
+  if (processingRequest.value) return;
+
+  processingRequest.value = true;
+  const { error: errorToDelete } = await deletePost(postId);
+
+  if (errorToDelete) {
+    toast.text = errorToDelete.message;
+    toast.type = "error";
+  } else {
+    posts.value = posts.value.filter((post) => {
+      return post.id !== postId;
+    });
+    toast.text = "Post deleted successfully";
+    toast.type = "success";
+  }
+
+  toastRef.value?.show();
+  processingRequest.value = false;
+};
+
+const onSetVisibilityPost = async (postId: string, visible: boolean) => {
+  if (processingRequest.value) return;
+
+  processingRequest.value = true;
+  const { error } = await setVisibility(postId, visible);
+
+  if (error) {
+    toast.text = error.message;
+    toast.type = "error";
+  } else {
+    toast.text = `Post visibility set to ${
+      visible ? "public" : "private"
+    } successfully`;
+    toast.type = "success";
+    posts.value = posts.value.map((post) => {
+      if (post.id === postId) {
+        return { ...post, visible };
+      }
+      return post;
+    });
+  }
+
+  toastRef.value?.show();
+  processingRequest.value = false;
 };
 </script>

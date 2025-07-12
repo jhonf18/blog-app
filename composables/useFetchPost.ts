@@ -25,15 +25,19 @@ export const useFetchPost = () => {
   };
 
   const getAllPosts = async (opts = {}, publicRequest = false) => {
+    const URL = publicRequest
+      ? `${RESOURCE}/get-all-public`
+      : `${RESOURCE}/get-all`;
+
     const { data, error, loading } = await execute<IPost[]>(
       "GET",
-      `${RESOURCE}/get-all`,
+      URL,
       opts,
       publicRequest
     );
 
-    let posts = reactive<IPost[]>([]);
-    if (data) posts = reactive(data);
+    let posts = ref<IPost[]>([]);
+    if (data) posts = ref(data);
 
     return {
       posts,
@@ -42,11 +46,20 @@ export const useFetchPost = () => {
     };
   };
 
-  const getPostBySlug = async (slug: string, opts = {}) => {
+  const getPostBySlug = async (
+    slug: string,
+    opts = {},
+    publicRequest = false
+  ) => {
+    const URL = publicRequest
+      ? `${RESOURCE}/get-by-slug-public/${slug}`
+      : `${RESOURCE}/get-by-slug/${slug}`;
+
     const { data, error, loading } = await execute<IPost>(
       "GET",
-      `${RESOURCE}/get-by-slug/${slug}`,
-      opts
+      URL,
+      opts,
+      publicRequest
     );
 
     let post = ref<IPost | null>(null);
@@ -59,5 +72,63 @@ export const useFetchPost = () => {
     };
   };
 
-  return { createPost, getAllPosts, getPostBySlug };
+  const updatePost = async (
+    id: string,
+    body: ICreatePostInput,
+    options = {}
+  ) => {
+    const { data, error, loading } = await execute<IPost>(
+      "PUT",
+      `${RESOURCE}/update/${id}`,
+      {
+        body,
+        ...options,
+      }
+    );
+
+    let post = ref<IPost | null>(null);
+    if (data) post = ref(data);
+
+    return {
+      post,
+      loading,
+      error,
+    };
+  };
+
+  const deletePost = async (id: string) => {
+    const { error, loading } = await execute(
+      "DELETE",
+      `${RESOURCE}/delete/${id}`
+    );
+
+    return {
+      loading,
+      error,
+    };
+  };
+
+  const setVisibility = async (id: string, visible: boolean) => {
+    const { error, loading } = await execute(
+      "PATCH",
+      `${RESOURCE}/set-visibility/${id}`,
+      {
+        body: { visible },
+      }
+    );
+
+    return {
+      loading,
+      error,
+    };
+  };
+
+  return {
+    createPost,
+    getAllPosts,
+    getPostBySlug,
+    updatePost,
+    deletePost,
+    setVisibility,
+  };
 };

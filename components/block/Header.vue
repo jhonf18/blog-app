@@ -18,7 +18,7 @@ const { isSignedIn, user } = useUser();
           <nuxt-link to="/about" class="mr-5">About</nuxt-link>
         </li>
         <li>
-          <nuxt-link to="/posts">Blog</nuxt-link>
+          <nuxt-link to="/blog">Blog</nuxt-link>
         </li>
       </ul>
     </nav>

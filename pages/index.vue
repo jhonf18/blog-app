@@ -27,7 +27,5 @@ definePageMeta({ auth: false });
     </Modal>
 
     <Button @click="openModal">Open Modal</Button>
-
-    <NuxtLink to="/admin/posts" class="link">Posts</NuxtLink>
   </div>
 </template>

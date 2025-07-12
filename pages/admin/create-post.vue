@@ -36,9 +36,8 @@ const processingRequest = ref(false);
 const onCreatePost = async () => {
   if (processingRequest.value) return;
 
-  const { post, error } = await createPost({ ...postInput, tags: tags.value });
-
   processingRequest.value = true;
+  const { post, error } = await createPost({ ...postInput, tags: tags.value });
 
   if (error) {
     toast.text = error.message;

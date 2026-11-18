@@ -31,7 +31,9 @@ export const useEditorApp = (
     content: value(),
     editable: editable,
     extensions: [
-      TiptapStarterKit,
+      TiptapStarterKit.configure({
+        codeBlock: false,
+      }),
       ImageTiptap.configure({
         inline: true,
       }),

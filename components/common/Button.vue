@@ -3,8 +3,8 @@
     :is="to ? nuxtLinkComponent : 'button'"
     :to="to"
     :type="type"
-    class="button flex justify-center items-center"
-    :class="`button-${variant} button-${size}`"
+    class="button justify-center items-center"
+    :class="`button-${variant} button-${size} ${to ? 'inline-flex' : 'flex'}`"
   >
     <SvgoSpinner name="spinner" v-if="loading" class="mr-2"></SvgoSpinner>
     <slot></slot>

@@ -1,0 +1,134 @@
+import type { ICreatePostInput, IPost } from "~/types/composables/IFetchPost";
+
+export const useFetchPost = () => {
+  const RESOURCE = "/posts";
+  const { execute } = useApiFetch();
+
+  const createPost = async (body: ICreatePostInput, options = {}) => {
+    const { data, error, loading } = await execute<IPost>(
+      "POST",
+      `${RESOURCE}/create`,
+      {
+        body,
+        ...options,
+      }
+    );
+
+    let post = ref<IPost | null>(null);
+    if (data) post = ref(data);
+
+    return {
+      post,
+      loading,
+      error,
+    };
+  };
+
+  const getAllPosts = async (opts = {}, publicRequest = false) => {
+    const URL = publicRequest
+      ? `${RESOURCE}/get-all-public`
+      : `${RESOURCE}/get-all`;
+
+    const { data, error, loading } = await execute<IPost[]>(
+      "GET",
+      URL,
+      opts,
+      publicRequest
+    );
+
+    let posts = ref<IPost[]>([]);
+    if (data) posts = ref(data);
+
+    return {
+      posts,
+      loading,
+      error,
+    };
+  };
+
+  const getPostBySlug = async (
+    slug: string,
+    opts = {},
+    publicRequest = false
+  ) => {
+    const URL = publicRequest
+      ? `${RESOURCE}/get-by-slug-public/${slug}`
+      : `${RESOURCE}/get-by-slug/${slug}`;
+
+    const { data, error, loading } = await execute<IPost>(
+      "GET",
+      URL,
+      opts,
+      publicRequest
+    );
+
+    let post = ref<IPost | null>(null);
+    if (data) post = ref(data);
+
+    return {
+      post,
+      loading,
+      error,
+    };
+  };
+
+  const updatePost = async (
+    id: string,
+    body: ICreatePostInput,
+    options = {}
+  ) => {
+    const { data, error, loading } = await execute<IPost>(
+      "PUT",
+      `${RESOURCE}/update/${id}`,
+      {
+        body,
+        ...options,
+      }
+    );
+
+    let post = ref<IPost | null>(null);
+    if (data) post = ref(data);
+
+    return {
+      post,
+      loading,
+      error,
+    };
+  };
+
+  const deletePost = async (id: string) => {
+    const { error, loading } = await execute(
+      "DELETE",
+      `${RESOURCE}/delete/${id}`
+    );
+
+    return {
+      loading,
+      error,
+    };
+  };
+
+  const setVisibility = async (id: string, visible: boolean) => {
+    const { error, loading } = await execute(
+      "PATCH",
+      `${RESOURCE}/set-visibility/${id}`,
+      {
+        body: { visible },
+      }
+    );
+
+    return {
+      loading,
+      error,
+    };
+  };
+
+  return {
+    createPost,
+    getAllPosts,
+    getPostBySlug,
+    updatePost,
+    deletePost,
+    setVisibility,
+  };
+};

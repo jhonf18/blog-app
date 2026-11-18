@@ -1,6 +1,11 @@
 <script setup lang="ts">
-import type { IPost } from "~/repository/modules/types/post";
+import type { IPost } from "~/types/composables/IFetchPost";
 import type Modal from "../common/Modal.vue";
+
+const emit = defineEmits<{
+  deletePost: [postId: string];
+  setVisibility: [postId: string, visible: boolean];
+}>();
 
 let { posts = [] } = defineProps<{ posts: IPost[] }>();
 
@@ -16,14 +21,30 @@ const ROUTES = {
 
 const modalDeletePostRef = ref<InstanceType<typeof Modal> | null>(null);
 let post = ref<IPost | null>(null);
+
 const openModal = (postValue: IPost) => {
   modalDeletePostRef.value?.open();
   post = ref(postValue);
 };
 
-const emit = defineEmits<{ (event: "deletePost", postId: string): void }>();
-const onCloseModalDelete = () => {
-  emit("deletePost", post?.value?.id!);
+const onCloseModalDelete = (from?: string) => {
+  if (from && from == "button") emit("deletePost", post!.value!.id!);
+};
+
+const buttonTextModel = ref("Publish article");
+
+const modalSetVisibilityPostRef = ref<InstanceType<typeof Modal> | null>(null);
+const openModalSetVisibility = (postValue: IPost) => {
+  modalSetVisibilityPostRef.value?.open();
+  post = ref(postValue);
+  buttonTextModel.value = postValue.visible
+    ? "Hide article"
+    : "Publish article";
+};
+
+const onCloseModalSetVisibility = (from?: string) => {
+  if (from && from == "button")
+    emit("setVisibility", post!.value!.id, !post!.value!.visible);
 };
 </script>
 
@@ -43,18 +64,20 @@ const onCloseModalDelete = () => {
       <tr class="border-b" v-for="post in posts" :key="post.id">
         <th
           scope="row"
-          class="py-4 font-medium text-gray-900 whitespace-nowrap"
+          class="py-4 font-medium text-gray-900 whitespace-pre-wrap"
         >
           {{ post.title }}
         </th>
         <td class="py-4 text-gray-900">
-          {{ post.metadata }}
+          {{ post.tags.join(", ") }}
         </td>
         <td class="py-4 text-gray-900">
           {{ formatDate(post.createdAt) }}
         </td>
         <td class="py-4 text-gray-900 pl-4">
           <span
+            class="cursor-pointer hover:text-primary transition-colors duration-200"
+            @click="openModalSetVisibility(post)"
             :title="
               post.visible
                 ? 'This post is public for everyone'
@@ -121,6 +144,28 @@ const onCloseModalDelete = () => {
         Are you sure you want to delete the post
         <span class="font-semibold">{{ post?.title }}</span
         >?
+      </p>
+    </div>
+  </Modal>
+  <Modal
+    size="sm"
+    :footer-button-text="buttonTextModel"
+    ref="modalSetVisibilityPostRef"
+    @close="onCloseModalSetVisibility"
+  >
+    <div class="flex flex-col">
+      <h3>{{ post?.visible ? "Hide article" : "Publish article" }}</h3>
+
+      <p class="mt-4">
+        This action will change the visibility of the post
+        <span class="font-semibold"> {{ post?.title }} </span>. <br />
+        <br />
+
+        {{
+          post?.visible
+            ? "This post will be private and only you will be able to see it."
+            : "This post will be public and anyone will be able to see it."
+        }}
       </p>
     </div>
   </Modal>

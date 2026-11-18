@@ -4,7 +4,7 @@ const visible = ref(true);
 type Props = {
   variant?: "info" | "warning" | "danger";
 };
-const { variant = "info" } = defineProps<Props>();
+const { variant } = withDefaults(defineProps<Props>(), { variant: "info" });
 </script>
 
 <template>

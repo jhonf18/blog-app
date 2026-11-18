@@ -31,7 +31,7 @@
             </h5>
             <div
               class="p-2 font-semibold transition-all duration-300 delay-150 cursor-pointer -mr-2 -mt-2 -mb-2 text-md ml-auto hover:rotate-180"
-              @click="closeModal"
+              @click="closeModal(false)"
             >
               <SvgoClose
                 width="25"
@@ -48,7 +48,7 @@
             <slot></slot>
           </div>
           <div v-if="hasFooter" class="flex flex-row-reverse px-4 pb-2">
-            <Button @click="closeModal" variant="secondary">
+            <Button @click="closeModal(true)" variant="secondary">
               {{ footerButtonText }}
             </Button>
           </div>
@@ -78,10 +78,10 @@ onMounted(() => {
   document.addEventListener("keydown", handlerEscape);
 });
 
-const closeModal = () => {
+const closeModal = (fromButton = false) => {
   isOpen.value = false;
   document.body.classList.remove("overflow-hidden");
-  emit("close", "button");
+  emit("close", fromButton ? "button" : undefined);
 };
 
 const handlerEscape = (e: KeyboardEvent) => {

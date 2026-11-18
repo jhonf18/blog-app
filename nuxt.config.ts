@@ -1,15 +1,17 @@
-import { authConfigProvider } from "./utils/config/authConfigProvider";
 import { linkedExternalResources } from "./utils/config/linkedExternalResources";
 import { metadata } from "./utils/metadata/metadata";
 import metadataStatic from "./utils/metadata/metadataStatic";
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  compatibilityDate: "2025-07-10",
   devtools: { enabled: true },
   runtimeConfig: {
     public: {
       apiBaseUrl: process.env.BASE_API_URL,
+      clerkPublishableKey: process.env.NUXT_PUBLIC_CLERK_PUBLISHABLE_KEY,
     },
+    clerkSecretKey: process.env.NUXT_CLERK_SECRET_KEY,
   },
   app: {
     head: {
@@ -24,8 +26,8 @@ export default defineNuxtConfig({
   },
   components: [{ path: "~/components", pathPrefix: false }],
   modules: [
+    "@clerk/nuxt",
     "nuxt-tiptap-editor",
-    "@sidebase/nuxt-auth",
     "@nuxtjs/sitemap",
     "@nuxtjs/robots",
     "nuxt-link-checker",
@@ -42,13 +44,6 @@ export default defineNuxtConfig({
     plugins: {
       tailwindcss: {},
       autoprefixer: {},
-    },
-  },
-  auth: {
-    baseURL: process.env.BASE_API_URL,
-    provider: authConfigProvider as any,
-    globalAppMiddleware: {
-      isEnabled: true,
     },
   },
   tiptap: {

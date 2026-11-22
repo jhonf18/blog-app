@@ -34,7 +34,9 @@ let commentInput = reactive(defaultDataCommentInput);
 <template>
   <main class="max-w-screen-md mx-auto my-10 mt-16 container-post" v-if="post">
     <EditorView v-model="post.content"></EditorView>
-    <div>opciones para compartir</div>
+    <div>
+      <h3 class="font-bold mb-4">Comments</h3>
+    </div>
   </main>
 
   <aside>

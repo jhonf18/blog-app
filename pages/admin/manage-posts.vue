@@ -24,8 +24,6 @@
 <script setup lang="ts">
 import type Toast from "~/components/common/Toast.vue";
 
-definePageMeta({ middleware: "editor-auth" });
-
 const { getAllPosts, deletePost, setVisibility } = useFetchPost();
 
 const { error, posts } = await getAllPosts({ server: true });

@@ -5,7 +5,7 @@ const { post } = defineProps<{ post: IPost }>();
 </script>
 <template>
   <article
-    class="grid grid-cols-12 mx-auto max-w-5xl max-h-64 bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700"
+    class="grid grid-cols-12 mx-auto max-w-5xl max-h-64 bg-white border border-gray-200 rounded-lg shadow-sm"
   >
     <div class="col-span-4 overflow-hidden rounded-l-lg h-full">
       <nuxt-link :to="`/blog/${post.slug}`" class="relative">

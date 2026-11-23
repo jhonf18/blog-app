@@ -17,4 +17,5 @@ export type IPost = {
   metadataDescription: string;
   tags: string[];
   createdAt: string;
+  updatedAt?: string;
 };

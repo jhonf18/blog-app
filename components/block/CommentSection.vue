@@ -83,8 +83,13 @@ onMounted(loadComments);
 </script>
 
 <template>
-  <section class="max-w-screen-md mx-auto my-10 mt-16 container-post">
-    <h2 class="text-2xl font-bold mb-4">Comments</h2>
+  <section class="max-w-screen-md mx-auto mb-20 mt-16 container-post">
+    <h2 class="text-2xl font-bold mb-4">
+      Comments
+      <span v-if="!loading" class="text-sm font-normal text-gray-500">
+        ({{ comments.length }})
+      </span>
+    </h2>
 
     <SignedIn>
       <CommentForm :on-submit="onCreateComment"></CommentForm>
@@ -92,9 +97,11 @@ onMounted(loadComments);
     <SignedOut>
       <div class="border rounded p-4 text-center text-gray-600">
         <p class="mb-3">Log in to join the conversation.</p>
-        <SignInButton mode="modal">
-          <Button variant="primary">Log in to comment</Button>
-        </SignInButton>
+        <div class="flex justify-center">
+          <SignInButton mode="modal">
+            <Button variant="primary">Log in to comment</Button>
+          </SignInButton>
+        </div>
       </div>
     </SignedOut>
 

@@ -28,7 +28,7 @@ const { items } = defineProps<IBreadcrumbProps>();
         </nuxt-link>
         <span
           v-if="item.current"
-          class="ms-1 text-sm font-medium text-gray-500 md:ms-2"
+          class="ms-1 text-sm font-medium text-gray-500 md:ms-2 truncate max-w-[14rem] sm:max-w-md"
         >
           {{ item.name }}
         </span>

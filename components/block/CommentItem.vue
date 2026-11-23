@@ -17,7 +17,8 @@ const props = withDefaults(
 const { isSignedIn } = useUser();
 
 const replies = computed(() => props.childrenByParent.get(props.comment.id) ?? []);
-const showReplyForm = ref(false);
+// Replies and the reply form stay hidden until the reply button is clicked
+const showReplies = ref(false);
 
 // Past the maximum depth the replies stop moving to the right
 const indentClass = computed(() =>
@@ -28,11 +29,38 @@ const initial = computed(
   () => props.comment.user.name?.charAt(0).toUpperCase() || "?"
 );
 
-const reply = async (content: string): Promise<boolean> => {
-  const saved = await props.onReply(props.comment.id, content);
-  if (saved) showReplyForm.value = false;
-  return saved;
-};
+const formattedDate = computed(() => {
+  if (!props.comment.createdAt) return "";
+
+  const date = new Date(props.comment.createdAt);
+  if (Number.isNaN(date.getTime())) return "";
+
+  // Builds "Mon 22 Nov, 2026 11:23 am"
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", {
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+    })
+      .formatToParts(date)
+      .map(({ type, value }) => [type, value])
+  );
+
+  return `${parts.weekday} ${parts.day} ${parts.month}, ${parts.year} ${
+    parts.hour
+  }:${parts.minute} ${parts.dayPeriod.toLowerCase()}`;
+});
+
+// The button is useful to read the replies or to write one
+const canToggle = computed(() => isSignedIn.value || replies.value.length > 0);
+
+// The panel stays open after replying so the new reply is visible
+const reply = (content: string): Promise<boolean> =>
+  props.onReply(props.comment.id, content);
 </script>
 
 <template>
@@ -50,21 +78,33 @@ const reply = async (content: string): Promise<boolean> => {
       >
         {{ initial }}
       </span>
-      <span class="font-medium text-sm">{{ comment.user.name }}</span>
+      <div class="flex flex-col">
+        <span class="font-medium text-sm">{{ comment.user.name }}</span>
+        <time
+          v-if="formattedDate"
+          :datetime="comment.createdAt"
+          class="text-xs text-gray-500"
+        >
+          {{ formattedDate }}
+        </time>
+      </div>
     </div>
 
     <EditorView :model-value="comment.content"></EditorView>
 
     <button
-      v-if="isSignedIn"
+      v-if="canToggle"
       type="button"
       class="text-sm text-gray-600 hover:text-gray-900 mt-1"
-      @click="showReplyForm = !showReplyForm"
+      @click="showReplies = !showReplies"
     >
-      {{ showReplyForm ? "Cancel" : "Reply" }}
+      {{ showReplies ? "Hide" : "Reply" }}
+      <span v-if="!showReplies && replies.length" class="text-xs text-gray-500">
+        ({{ replies.length }})
+      </span>
     </button>
 
-    <div v-if="showReplyForm" class="mt-3">
+    <div v-if="showReplies && isSignedIn" class="mt-3">
       <CommentForm
         :on-submit="reply"
         placeholder="Write your reply here..."
@@ -72,7 +112,7 @@ const reply = async (content: string): Promise<boolean> => {
       ></CommentForm>
     </div>
 
-    <div v-if="replies.length" :class="indentClass">
+    <div v-if="showReplies && replies.length" :class="indentClass">
       <CommentItem
         v-for="child in replies"
         :key="child.id"

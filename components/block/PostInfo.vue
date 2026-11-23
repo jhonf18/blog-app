@@ -9,14 +9,7 @@ const props = defineProps<{
   title: string;
 }>();
 
-const formattedUpdatedAt = computed(() => {
-  if (!props.updatedAt) return "";
-
-  const date = new Date(props.updatedAt);
-  if (Number.isNaN(date.getTime())) return "";
-
-  return new Intl.DateTimeFormat("en-US", { dateStyle: "medium" }).format(date);
-});
+const formattedUpdatedAt = computed(() => formatDate(props.updatedAt));
 </script>
 
 <template>

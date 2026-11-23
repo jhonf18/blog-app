@@ -30,7 +30,7 @@
   }
 
   pre {
-    @apply bg-gray-600 rounded-md text-white px-3 py-4 mt-3;
+    @apply bg-gray-600 rounded-md text-white px-3 py-4 mt-3 overflow-x-auto;
 
     code {
       @apply text-sm p-0;
@@ -180,7 +180,15 @@
 }
 
 .editor-view {
+  /* Long words and links must not widen the page in small screens */
+  @apply break-words;
+
   img {
-    @apply rounded;
+    @apply rounded max-w-full;
+  }
+
+  /* Wide formulas scroll inside their own box */
+  .katex-display {
+    @apply overflow-x-auto overflow-y-hidden;
   }
 }

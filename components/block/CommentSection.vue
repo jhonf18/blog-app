@@ -83,7 +83,7 @@ onMounted(loadComments);
 </script>
 
 <template>
-  <section class="max-w-screen-md mx-auto mb-20 mt-16 container-post">
+  <section class="max-w-screen-md mx-auto px-4 mb-12 sm:mb-20 mt-10 sm:mt-16 container-post">
     <h2 class="text-2xl font-bold mb-4">
       Comments
       <span v-if="!loading" class="text-sm font-normal text-gray-500">

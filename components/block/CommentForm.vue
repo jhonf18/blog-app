@@ -17,9 +17,14 @@ const content = ref("");
 const editorKey = ref(0);
 const processingRequest = ref(false);
 
+// The equations have no text, the latex is in the data-latex attribute
+const hasEquation = (html: string): boolean =>
+  /data-type="(inline|block)-math"/.test(html);
+
 const isEmpty = computed(
   () =>
     !content.value.includes("<img") &&
+    !hasEquation(content.value) &&
     content.value.replace(/<[^>]*>/g, "").trim() === ""
 );
 

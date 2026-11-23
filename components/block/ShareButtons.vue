@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type Toast from "~/components/common/Toast.vue";
 
-const props = defineProps<{ url: string; title: string }>();
+// `compact` only shows a share button and a copy link button (used in the post cards)
+const props = defineProps<{ url: string; title: string; compact?: boolean }>();
 
 const toast = reactive({
   text: "",
@@ -55,6 +56,14 @@ const shareNatively = async (): Promise<void> => {
   }
 };
 
+// In compact mode, the networks are shown in a menu when the browser has no native share menu
+const menuOpen = ref(false);
+
+const handleCompactShare = (): void => {
+  if (canShareNatively.value) shareNatively();
+  else menuOpen.value = !menuOpen.value;
+};
+
 const copyLink = async (): Promise<void> => {
   try {
     await navigator.clipboard.writeText(props.url);
@@ -69,7 +78,48 @@ const buttonClass =
 </script>
 
 <template>
-  <div class="flex items-center gap-2">
+  <div v-if="compact" class="flex items-center gap-2">
+    <div v-click-outside="() => (menuOpen = false)" class="relative">
+      <button
+        type="button"
+        :class="buttonClass"
+        title="Share"
+        aria-label="Share"
+        :aria-expanded="menuOpen"
+        @click="handleCompactShare"
+      >
+        <Icon size="1.2rem" name="tabler:share"></Icon>
+      </button>
+      <div
+        v-if="menuOpen"
+        class="absolute right-0 bottom-full mb-2 z-10 flex items-center gap-2 p-2 bg-white border border-gray-200 rounded-full shadow-md"
+      >
+        <a
+          v-for="network in networks"
+          :key="network.name"
+          :href="network.href"
+          target="_blank"
+          rel="noopener noreferrer"
+          :class="buttonClass"
+          :title="`Share on ${network.name}`"
+          :aria-label="`Share on ${network.name}`"
+          @click="menuOpen = false"
+        >
+          <Icon size="1.2rem" :name="network.icon"></Icon>
+        </a>
+      </div>
+    </div>
+    <button
+      type="button"
+      :class="buttonClass"
+      title="Copy link"
+      aria-label="Copy link"
+      @click="copyLink"
+    >
+      <Icon size="1.2rem" name="tabler:link"></Icon>
+    </button>
+  </div>
+  <div v-else class="flex flex-wrap items-center gap-2">
     <button
       v-if="canShareNatively"
       type="button"

@@ -22,7 +22,7 @@ const showReplies = ref(false);
 
 // Past the maximum depth the replies stop moving to the right
 const indentClass = computed(() =>
-  props.depth < MAX_INDENT_DEPTH ? "ml-4 sm:ml-8 pl-4 border-l" : ""
+  props.depth < MAX_INDENT_DEPTH ? "ml-2 sm:ml-8 pl-3 sm:pl-4 border-l" : ""
 );
 
 const initial = computed(

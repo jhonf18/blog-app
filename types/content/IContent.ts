@@ -5,12 +5,17 @@ export type IProfileLink = {
   url: string;
 };
 
+export type IBiographySection = {
+  title: string;
+  text: string;
+};
+
 export type IProfile = {
   name: string;
   headline: string;
   introduction: string;
-  // One text per paragraph
-  biography: string[];
+  // Sections of the about page
+  biography: IBiographySection[];
   // Address of the CV. With an empty one, the CV is not shown
   cvUrl: string;
   links: IProfileLink[];
@@ -19,7 +24,8 @@ export type IProfile = {
 export type IProject = {
   title: string;
   description: string;
-  technologies: string[];
+  // Technologies or topics
+  tags: string[];
   url?: string;
   repositoryUrl?: string;
 };

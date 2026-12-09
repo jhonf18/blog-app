@@ -12,11 +12,11 @@ defineProps<{ project: IProject }>();
     <p class="mb-3 text-gray-700">{{ project.description }}</p>
     <ul class="flex flex-wrap gap-2 mb-3">
       <li
-        v-for="technology in project.technologies"
-        :key="technology"
+        v-for="tag in project.tags"
+        :key="tag"
         class="px-3 py-1 text-xs rounded-full bg-gray-100 text-gray-700"
       >
-        {{ technology }}
+        {{ tag }}
       </li>
     </ul>
     <div

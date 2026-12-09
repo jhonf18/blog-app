@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { IPost } from "~/types/composables/IFetchPost";
+import type { IPostWithTotals } from "~/types/composables/IFetchPost";
 import type Modal from "../common/Modal.vue";
 
 const emit = defineEmits<{
@@ -7,12 +7,7 @@ const emit = defineEmits<{
   setVisibility: [postId: string, visible: boolean];
 }>();
 
-let { posts = [] } = defineProps<{ posts: IPost[] }>();
-
-function formatDate(dateString: string) {
-  const date = new Date(dateString);
-  return new Intl.DateTimeFormat("en-US", { dateStyle: "full" }).format(date);
-}
+let { posts = [] } = defineProps<{ posts: IPostWithTotals[] }>();
 
 const ROUTES = {
   preview: "/admin/preview-post/",
@@ -20,9 +15,9 @@ const ROUTES = {
 };
 
 const modalDeletePostRef = ref<InstanceType<typeof Modal> | null>(null);
-let post = ref<IPost | null>(null);
+let post = ref<IPostWithTotals | null>(null);
 
-const openModal = (postValue: IPost) => {
+const openModal = (postValue: IPostWithTotals) => {
   modalDeletePostRef.value?.open();
   post = ref(postValue);
 };
@@ -34,7 +29,7 @@ const onCloseModalDelete = (from?: string) => {
 const buttonTextModel = ref("Publish article");
 
 const modalSetVisibilityPostRef = ref<InstanceType<typeof Modal> | null>(null);
-const openModalSetVisibility = (postValue: IPost) => {
+const openModalSetVisibility = (postValue: IPostWithTotals) => {
   modalSetVisibilityPostRef.value?.open();
   post = ref(postValue);
   buttonTextModel.value = postValue.visible
@@ -72,7 +67,7 @@ const onCloseModalSetVisibility = (from?: string) => {
           {{ post.tags.join(", ") }}
         </td>
         <td class="py-4 text-gray-900">
-          {{ formatDate(post.createdAt) }}
+          {{ formatDate(post.createdAt, "full") }}
         </td>
         <td class="py-4 text-gray-900 pl-4">
           <span

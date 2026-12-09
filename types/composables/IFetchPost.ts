@@ -5,6 +5,8 @@ export type ICreatePostInput = {
   metadataDescription: string;
   slug: string;
   tags: string[];
+  // Minutes. With null the server uses its default value
+  readingTime?: number | null;
 };
 
 export type IPost = {
@@ -16,12 +18,16 @@ export type IPost = {
   slug: string;
   metadataDescription: string;
   tags: string[];
+  // Minutes
+  readingTime: number;
   createdAt: string;
   updatedAt?: string;
 };
 
-// A post of a list. The server only sends the totals in the lists of posts
-export type IPostWithTotals = IPost & {
+// A post of a list. The lists come without the content and are the only ones with the totals
+export type IPostWithTotals = Omit<IPost, "content"> & {
   totalClaps: number;
   totalComments: number;
+  totalViews: number;
+  totalShares: number;
 };

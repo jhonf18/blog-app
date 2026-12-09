@@ -28,6 +28,7 @@ const defaultDataPostInput = {
   metadataDescription: "",
   content: '<h1 style="text-align: center">Blog title ...</h1>',
   tagsText: "",
+  readingTimeText: "",
   visible: false,
 };
 
@@ -37,6 +38,7 @@ Object.assign(postInput, post.value);
 if (Array.isArray(post.value.tags)) {
   postInput.tagsText = post.value.tags.join(", ");
 }
+postInput.readingTimeText = String(post.value.readingTime);
 
 const tags = computed(() =>
   postInput.tagsText
@@ -58,6 +60,7 @@ const onUpdatePost = async () => {
   const { error } = await updatePost(post?.value?.id as string, {
     ...postInput,
     tags: tags.value,
+    readingTime: parseReadingTime(postInput.readingTimeText),
   });
 
   if (error) {
@@ -144,6 +147,17 @@ const onUpdatePost = async () => {
               placeholder="Weak topology, algebraic topology, ..."
               size="md"
               v-model="postInput.tagsText"
+            >
+            </Input>
+          </div>
+          <div>
+            <Input
+              label="Reading time (minutes)"
+              type="number"
+              inputId="input-reading-time-create-post"
+              placeholder="15"
+              size="md"
+              v-model="postInput.readingTimeText"
             >
             </Input>
           </div>

@@ -38,7 +38,7 @@ const formattedDate = formatDate(post.updatedAt ?? post.createdAt);
           <time v-if="formattedDate" :datetime="post.updatedAt ?? post.createdAt">
             {{ formattedDate }}
           </time>
-          <span>1 min read</span>
+          <span>{{ post.readingTime }} min read</span>
           <span class="flex items-center">
             <Icon size="1rem" name="tabler:heart-check" class="mr-1"></Icon>
             {{ post.totalClaps }} {{ post.totalClaps === 1 ? "clap" : "claps" }}

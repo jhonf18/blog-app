@@ -33,6 +33,7 @@ const totalClaps = ref(0);
     <Breadcrumb :items="breadcrumbItems" class="mb-8"></Breadcrumb>
     <PostInfo
       :updated-at="post.updatedAt"
+      :reading-time="post.readingTime"
       :total-claps="totalClaps"
       :url="postUrl"
       :title="post.title"

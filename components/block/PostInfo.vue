@@ -1,9 +1,7 @@
 <script setup lang="ts">
-// TODO: Use the reading time from the server when it provides it
-const READING_TIME = "5 min read";
-
 const props = defineProps<{
   updatedAt?: string;
+  readingTime: number;
   totalClaps: number;
   url: string;
   title: string;
@@ -24,7 +22,7 @@ const formattedUpdatedAt = computed(() => formatDate(props.updatedAt));
       </span>
       <span class="flex items-center">
         <Icon size="1.1rem" name="tabler:clock" class="mr-1"></Icon>
-        {{ READING_TIME }}
+        {{ readingTime }} min read
       </span>
       <span class="flex items-center">
         <Icon size="1.1rem" name="tabler:heart-check" class="mr-1"></Icon>

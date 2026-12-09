@@ -16,6 +16,7 @@ const getDefaultDataPostInput = () => ({
   metadataDescription: "",
   content: '<h1 style="text-align: center">Blog title ...</h1>',
   tagsText: "",
+  readingTimeText: "",
   visible: false,
 });
 
@@ -40,7 +41,11 @@ const onCreatePost = async () => {
   if (processingRequest.value) return;
 
   processingRequest.value = true;
-  const { post, error } = await createPost({ ...postInput, tags: tags.value });
+  const { post, error } = await createPost({
+    ...postInput,
+    tags: tags.value,
+    readingTime: parseReadingTime(postInput.readingTimeText),
+  });
 
   if (error) {
     toast.text = error.message;
@@ -133,6 +138,17 @@ const resetInput = () => {
               placeholder="Weak topology, algebraic topology, ..."
               size="md"
               v-model="postInput.tagsText"
+            >
+            </Input>
+          </div>
+          <div>
+            <Input
+              label="Reading time (minutes)"
+              type="number"
+              inputId="input-reading-time-create-post"
+              placeholder="15"
+              size="md"
+              v-model="postInput.readingTimeText"
             >
             </Input>
           </div>

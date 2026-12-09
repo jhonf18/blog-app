@@ -1,4 +1,8 @@
-import type { ICreatePostInput, IPost } from "~/types/composables/IFetchPost";
+import type {
+  ICreatePostInput,
+  IPost,
+  IPostWithTotals,
+} from "~/types/composables/IFetchPost";
 
 export const useFetchPost = () => {
   const RESOURCE = "/posts";
@@ -29,14 +33,14 @@ export const useFetchPost = () => {
       ? `${RESOURCE}/get-all-public`
       : `${RESOURCE}/get-all`;
 
-    const { data, error, loading } = await execute<IPost[]>(
+    const { data, error, loading } = await execute<IPostWithTotals[]>(
       "GET",
       URL,
       opts,
       publicRequest
     );
 
-    let posts = ref<IPost[]>([]);
+    let posts = ref<IPostWithTotals[]>([]);
     if (data) posts = ref(data);
 
     return {

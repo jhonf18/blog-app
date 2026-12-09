@@ -19,3 +19,9 @@ export type IPost = {
   createdAt: string;
   updatedAt?: string;
 };
+
+// A post of a list. The server only sends the totals in the lists of posts
+export type IPostWithTotals = IPost & {
+  totalClaps: number;
+  totalComments: number;
+};

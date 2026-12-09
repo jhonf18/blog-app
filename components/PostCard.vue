@@ -1,22 +1,12 @@
 <script setup lang="ts">
-import type { IPost } from "~/types/composables/IFetchPost";
+import type { IPostWithTotals } from "~/types/composables/IFetchPost";
 
-const { post } = defineProps<{ post: IPost }>();
+const { post } = defineProps<{ post: IPostWithTotals }>();
 
 const requestUrl = useRequestURL();
-const { getClapsByPost } = useFetchClap();
 
 const postUrl = `${requestUrl.origin}/blog/${post.slug}`;
-// The posts list does not include the claps, so they are loaded for each card
-const totalClaps = ref(0);
 const formattedDate = formatDate(post.updatedAt ?? post.createdAt);
-
-onMounted(async () => {
-  const { claps, error } = await getClapsByPost(post.id);
-  if (error) return;
-
-  totalClaps.value = claps.value.reduce((sum, clap) => sum + clap.totalClaps, 0);
-});
 </script>
 <template>
   <article
@@ -51,7 +41,12 @@ onMounted(async () => {
           <span>1 min read</span>
           <span class="flex items-center">
             <Icon size="1rem" name="tabler:heart-check" class="mr-1"></Icon>
-            {{ totalClaps }} {{ totalClaps === 1 ? "clap" : "claps" }}
+            {{ post.totalClaps }} {{ post.totalClaps === 1 ? "clap" : "claps" }}
+          </span>
+          <span class="flex items-center">
+            <Icon size="1rem" name="tabler:message-circle" class="mr-1"></Icon>
+            {{ post.totalComments }}
+            {{ post.totalComments === 1 ? "comment" : "comments" }}
           </span>
         </div>
       </div>

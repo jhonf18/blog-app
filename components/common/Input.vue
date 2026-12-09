@@ -59,27 +59,19 @@
 <script setup lang="ts">
 import type { IInputEmits, IInputProps } from "~/types/components/IInput";
 
+// Without withDefaults, so the destructured props stay reactive
 const {
   modelValue,
-  label,
-  autocomplete,
+  label = "",
+  autocomplete = "on",
   inputId,
-  type,
-  placeholder,
-  required,
-  size,
-  disabled,
-  name,
-} = withDefaults(defineProps<IInputProps>(), {
-  label: "",
-  autocomplete: "on",
-  type: "text",
-  placeholder: "",
-  required: false,
-  size: "md",
-  disabled: false,
-  name: "input-name",
-});
+  type = "text",
+  placeholder = "",
+  required = false,
+  size = "md",
+  disabled = false,
+  name = "input-name",
+} = defineProps<IInputProps>();
 
 const emit = defineEmits<IInputEmits>();
 

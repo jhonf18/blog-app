@@ -1,31 +1,75 @@
 <script setup lang="ts">
-import type Modal from "~/components/common/Modal.vue";
+import { profile } from "~/utils/content/profile";
+import { projects } from "~/utils/content/projects";
 
-const modalComponentRef = ref<InstanceType<typeof Modal> | null>(null);
-const modalComponentRef2 = ref<InstanceType<typeof Modal> | null>(null);
+const LATEST_POSTS = 3;
+const FEATURED_PROJECTS = 2;
 
-const openModal = async () => {
-  await modalComponentRef.value?.open();
-};
+useSeoMeta({
+  ogTitle: profile.name,
+  description: profile.introduction,
+  ogDescription: profile.introduction,
+});
 
-const openNewModal = async () => {
-  await modalComponentRef2.value?.open();
-};
+const { getAllPosts } = useFetchPost();
 
-definePageMeta({ auth: false });
+// If they cannot be loaded, the section is not shown
+const { data: latestPosts } = await useAsyncData("latest-posts", async () => {
+  const { posts } = await getAllPosts({ limit: LATEST_POSTS }, true);
+
+  return posts.value;
+});
+
+const featuredProjects = projects.slice(0, FEATURED_PROJECTS);
 </script>
 
 <template>
-  <div>
-    <Modal size="sm" title="First modal" ref="modalComponentRef">
-      This is content for modal.
+  <main>
+    <section class="max-w-screen-md mx-auto px-4 my-8 sm:my-16">
+      <p class="text-sm font-semibold uppercase text-secondary">
+        {{ profile.headline }}
+      </p>
+      <h1 class="mt-2 text-3xl sm:text-5xl font-bold">
+        Hi, I'm {{ profile.name }}
+      </h1>
+      <p class="mt-4 sm:text-lg text-gray-600">{{ profile.introduction }}</p>
+      <div class="flex flex-wrap items-center gap-3 mt-6">
+        <Button to="/blog" variant="primary">
+          Read the blog
+          <Icon size="1.1rem" name="tabler:arrow-right" class="ml-1"></Icon>
+        </Button>
+        <Button to="/about" variant="outline">About me</Button>
+        <ProfileLinks></ProfileLinks>
+      </div>
+    </section>
 
-      <Button @click="openNewModal">Open new modal</Button>
-    </Modal>
-    <Modal size="md" title="Second modal" ref="modalComponentRef2">
-      This is content for modal.
-    </Modal>
+    <section v-if="latestPosts?.length" class="container mx-auto p-4 mb-8">
+      <div class="max-w-5xl mx-auto flex items-center justify-between mb-4">
+        <h2>Latest posts</h2>
+        <nuxt-link to="/blog" class="link text-sm">See all</nuxt-link>
+      </div>
+      <div class="grid grid-cols-1 gap-6 sm:gap-8">
+        <PostCard
+          v-for="post in latestPosts"
+          :key="post.id"
+          :post="post"
+        ></PostCard>
+      </div>
+    </section>
 
-    <Button @click="openModal">Open Modal</Button>
-  </div>
+    <section
+      v-if="featuredProjects.length"
+      class="max-w-screen-md mx-auto px-4 mb-12 sm:mb-20"
+    >
+      <div class="flex items-center justify-between mb-4">
+        <h2>Projects</h2>
+        <nuxt-link to="/projects" class="link text-sm">See all</nuxt-link>
+      </div>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <li v-for="project in featuredProjects" :key="project.title">
+          <ProjectCard :project="project"></ProjectCard>
+        </li>
+      </ul>
+    </section>
+  </main>
 </template>

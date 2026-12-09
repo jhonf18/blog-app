@@ -28,7 +28,10 @@ watch(
             <nuxt-link to="/about" class="mr-5">About</nuxt-link>
           </li>
           <li>
-            <nuxt-link to="/blog">Blog</nuxt-link>
+            <nuxt-link to="/blog" class="mr-5">Blog</nuxt-link>
+          </li>
+          <li>
+            <nuxt-link to="/projects">Projects</nuxt-link>
           </li>
         </ul>
       </nav>
@@ -70,6 +73,9 @@ watch(
         </li>
         <li>
           <nuxt-link to="/blog" class="block px-2 py-3">Blog</nuxt-link>
+        </li>
+        <li>
+          <nuxt-link to="/projects" class="block px-2 py-3">Projects</nuxt-link>
         </li>
         <li v-if="!isSignedIn" class="pt-2">
           <SignInButton mode="modal">

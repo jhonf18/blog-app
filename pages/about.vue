@@ -1,29 +1,27 @@
-<script lang="ts" setup>
-definePageMeta({ auth: false });
+<script setup lang="ts">
+import { profile } from "~/utils/content/profile";
+
+useSeoMeta({
+  title: "About",
+  ogTitle: `About ${profile.name}`,
+  description: profile.introduction,
+  ogDescription: profile.introduction,
+});
 </script>
 
 <template>
-  <div>About</div>
-  <div class="flex max-w-xl mx-auto my-40">
-    <SearchWithAutoComplete
-      :items="[
-        {
-          title: '1 Curso javascript fundamentos desde cero hasta las bases',
-          href: '/javascript',
-        },
-        { title: '2 nodejs', href: '/node' },
-        { title: '3 typescript', href: '/typescript' },
-        { title: '4 CSS', href: '/node' },
-        { title: '5 Analysis', href: '/typescript' },
-        { title: '6 Set Theory', href: '/typescript' },
-        { title: '7 nodejs', href: '/node' },
-        { title: '8 typescript', href: '/typescript' },
-        { title: '9 CSS', href: '/node' },
-        { title: '10 Analysis', href: '/typescript' },
-        { title: '11 Set Theory', href: '/typescript' },
-        { title: '12 typescript', href: '/typescript' },
-        { title: '13 CSS', href: '/node' },
-      ]"
-    ></SearchWithAutoComplete>
-  </div>
+  <main class="max-w-screen-md mx-auto px-4 my-8 sm:my-16">
+    <h1 class="text-2xl sm:text-3xl font-bold mb-2">About me</h1>
+    <p class="mb-6 text-sm font-semibold uppercase text-secondary">
+      {{ profile.name }} · {{ profile.headline }}
+    </p>
+    <p
+      v-for="paragraph in profile.biography"
+      :key="paragraph"
+      class="mb-4 text-gray-700"
+    >
+      {{ paragraph }}
+    </p>
+    <ProfileLinks class="mt-8"></ProfileLinks>
+  </main>
 </template>

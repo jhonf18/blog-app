@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { ICommentClap } from "~/types/composables/IFetchClap";
 import type { IComment } from "~/types/composables/IFetchComment";
 
 const MAX_INDENT_DEPTH = 3;
@@ -8,6 +9,9 @@ const props = withDefaults(
     comment: IComment;
     // Replies grouped by the id of their parent comment
     childrenByParent: Map<string, IComment[]>;
+    // Claps grouped by the id of their comment
+    clapsByComment: Map<string, ICommentClap[]>;
+    onClap: (commentId: string, amount: number) => Promise<void>;
     onReply: (parentId: string, content: string) => Promise<boolean>;
     onEdit: (commentId: string, content: string) => Promise<boolean>;
     // Asks for confirmation before deleting
@@ -114,6 +118,10 @@ const saveEdit = async (content: string): Promise<boolean> => {
     <EditorView v-else :model-value="comment.content"></EditorView>
 
     <div class="flex items-center gap-4 mt-1">
+      <CommentClapButton
+        :claps="clapsByComment.get(comment.id) ?? []"
+        :send="(amount: number) => onClap(comment.id, amount)"
+      ></CommentClapButton>
       <button
         v-if="canToggle"
         type="button"
@@ -159,6 +167,8 @@ const saveEdit = async (content: string): Promise<boolean> => {
         :key="child.id"
         :comment="child"
         :children-by-parent="childrenByParent"
+        :claps-by-comment="clapsByComment"
+        :on-clap="onClap"
         :on-reply="onReply"
         :on-edit="onEdit"
         :on-delete="onDelete"

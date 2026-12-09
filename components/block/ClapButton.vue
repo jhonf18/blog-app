@@ -1,21 +1,12 @@
 <script setup lang="ts">
 import type Toast from "~/components/common/Toast.vue";
-
-// Same limit as MAXIMUM_CLAPS_PER_USER in the server
-const MAX_CLAPS_PER_USER = 10;
-// Clicks are grouped and sent as a single request after this time
-const SEND_DELAY_MS = 1000;
+import type { IClap } from "~/types/composables/IFetchClap";
 
 const props = defineProps<{ postId: string }>();
-const total = defineModel<number>("total", { default: 0 });
+const totalModel = defineModel<number>("total", { default: 0 });
 
 const { getClapsByPost, addClaps } = useFetchClap();
-const { userId } = useAuth();
-
-const myClaps = ref(0);
-// Claps already shown but not yet saved in the server
-const pendingClaps = ref(0);
-let sendTimeout: ReturnType<typeof setTimeout> | null = null;
+const claps = ref<IClap[]>([]);
 
 const toast = reactive({
   text: "",
@@ -29,55 +20,29 @@ const showToast = (text: string, type: "success" | "error"): void => {
   toastRef.value?.show();
 };
 
-const reachedLimit = computed(() => myClaps.value >= MAX_CLAPS_PER_USER);
+const saveClaps = async (amount: number): Promise<void> => {
+  const { clap: saved, error } = await addClaps(props.postId, amount);
 
-const loadClaps = async (): Promise<void> => {
-  const { claps, error } = await getClapsByPost(props.postId);
-  if (error) return;
-
-  total.value = claps.value.reduce((sum, clap) => sum + clap.totalClaps, 0);
-  syncMyClaps(claps.value);
-};
-
-const syncMyClaps = (claps: { userId: string; totalClaps: number }[]): void => {
-  myClaps.value =
-    claps.find((clap) => clap.userId === userId.value)?.totalClaps ?? 0;
-};
-
-const sendPendingClaps = async (): Promise<void> => {
-  if (sendTimeout) clearTimeout(sendTimeout);
-  sendTimeout = null;
-
-  const toSend = pendingClaps.value;
-  if (!toSend) return;
-  pendingClaps.value = 0;
-
-  const { error } = await addClaps(props.postId, toSend);
-
-  if (error) {
-    // The optimistic update is undone
-    total.value -= toSend;
-    myClaps.value -= toSend;
-    showToast(error.message, "error");
+  if (error || !saved.value) {
+    showToast(error?.message ?? "Your claps could not be saved.", "error");
+    return;
   }
+
+  claps.value = mergeClap(claps.value, saved.value);
 };
 
-const clap = (): void => {
-  if (reachedLimit.value) return;
+const { total, myClaps, reachedLimit, clap } = useClapCounter(
+  () => claps.value,
+  saveClaps
+);
 
-  total.value++;
-  myClaps.value++;
-  pendingClaps.value++;
+// The total is also shown at the top of the post
+watch(total, (value) => (totalModel.value = value));
 
-  if (sendTimeout) clearTimeout(sendTimeout);
-  sendTimeout = setTimeout(sendPendingClaps, SEND_DELAY_MS);
-};
-
-onMounted(loadClaps);
-// The user is only known on the client once Clerk is loaded
-watch(userId, () => loadClaps());
-
-onBeforeUnmount(sendPendingClaps);
+onMounted(async () => {
+  const { claps: loaded, error } = await getClapsByPost(props.postId);
+  if (!error) claps.value = loaded.value;
+});
 </script>
 
 <template>

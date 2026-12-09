@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type Modal from "~/components/common/Modal.vue";
 import type Toast from "~/components/common/Toast.vue";
+import type { ICommentClap } from "~/types/composables/IFetchClap";
 import type { IComment } from "~/types/composables/IFetchComment";
 
 const props = defineProps<{ postId: string }>();
@@ -12,6 +13,7 @@ const {
   updateComment,
   deleteComment,
 } = useFetchComment();
+const { getCommentClapsByPost, addCommentClaps } = useFetchClap();
 
 const comments = ref<IComment[]>([]);
 const loading = ref(true);
@@ -45,6 +47,40 @@ const childrenByParent = computed(() => {
 
   return map;
 });
+
+// The claps of all the comments are asked once and grouped by comment
+const commentClaps = ref<ICommentClap[]>([]);
+
+const clapsByComment = computed(() => {
+  const map = new Map<string, ICommentClap[]>();
+
+  for (const clap of commentClaps.value) {
+    const claps = map.get(clap.commentId) ?? [];
+    claps.push(clap);
+    map.set(clap.commentId, claps);
+  }
+
+  return map;
+});
+
+const loadCommentClaps = async (): Promise<void> => {
+  const { claps, error } = await getCommentClapsByPost(props.postId);
+  if (!error) commentClaps.value = claps.value;
+};
+
+const onClapComment = async (
+  commentId: string,
+  amount: number
+): Promise<void> => {
+  const { clap, error } = await addCommentClaps(props.postId, commentId, amount);
+
+  if (error || !clap.value) {
+    showToast(error?.message ?? "Your claps could not be saved.", "error");
+    return;
+  }
+
+  commentClaps.value = mergeClap(commentClaps.value, clap.value);
+};
 
 const loadComments = async (): Promise<void> => {
   loading.value = true;
@@ -147,6 +183,7 @@ const onCloseModalDelete = async (from?: string): Promise<void> => {
 };
 
 onMounted(loadComments);
+onMounted(loadCommentClaps);
 </script>
 
 <template>
@@ -182,6 +219,8 @@ onMounted(loadComments);
         :key="comment.id"
         :comment="comment"
         :children-by-parent="childrenByParent"
+        :claps-by-comment="clapsByComment"
+        :on-clap="onClapComment"
         :on-reply="onReplyComment"
         :on-edit="onEditComment"
         :on-delete="openDeleteModal"

@@ -1,4 +1,7 @@
-import type { IClap } from "~/types/composables/IFetchClap";
+import type {
+  IClap,
+  ICommentClap,
+} from "~/types/composables/IFetchClap";
 
 export const useFetchClap = () => {
   const RESOURCE = "/posts";
@@ -38,8 +41,48 @@ export const useFetchClap = () => {
     };
   };
 
+  // Claps of all the comments of the post
+  const getCommentClapsByPost = async (postId: string, opts = {}) => {
+    const { data, error, loading } = await execute<ICommentClap[]>(
+      "GET",
+      `${RESOURCE}/${postId}/get-comment-claps`,
+      opts,
+      true
+    );
+
+    const claps = ref<ICommentClap[]>(data ?? []);
+
+    return {
+      claps,
+      loading,
+      error,
+    };
+  };
+
+  const addCommentClaps = async (
+    postId: string,
+    commentId: string,
+    totalClaps: number
+  ) => {
+    const { data, error, loading } = await execute<ICommentClap>(
+      "POST",
+      `${RESOURCE}/${postId}/add-comment-clap/${commentId}`,
+      { body: { totalClaps } }
+    );
+
+    const clap = ref<ICommentClap | null>(data ?? null);
+
+    return {
+      clap,
+      loading,
+      error,
+    };
+  };
+
   return {
     getClapsByPost,
     addClaps,
+    getCommentClapsByPost,
+    addCommentClaps,
   };
 };

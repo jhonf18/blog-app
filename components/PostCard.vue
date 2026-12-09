@@ -10,12 +10,12 @@ const formattedDate = formatDate(post.updatedAt ?? post.createdAt);
 </script>
 <template>
   <article
-    class="flex flex-col sm:grid sm:grid-cols-12 mx-auto w-full max-w-5xl sm:max-h-64 bg-white border border-gray-200 rounded-lg shadow-sm"
+    class="flex flex-col sm:grid sm:grid-cols-12 mx-auto w-full max-w-5xl sm:min-h-64 bg-white border border-gray-200 rounded-lg shadow-sm"
   >
     <div
-      class="sm:col-span-4 overflow-hidden rounded-t-lg sm:rounded-tr-none sm:rounded-l-lg aspect-video sm:aspect-auto sm:h-full"
+      class="sm:col-span-4 relative overflow-hidden rounded-t-lg sm:rounded-tr-none sm:rounded-l-lg aspect-video sm:aspect-auto"
     >
-      <nuxt-link :to="`/blog/${post.slug}`" class="relative block h-full">
+      <nuxt-link :to="`/blog/${post.slug}`" class="block h-full sm:absolute sm:inset-0">
         <img
           class="object-cover h-full w-full hover:scale-105 transition-transform duration-300 ease-in-out"
           :src="post.ogImage"
@@ -57,6 +57,7 @@ const formattedDate = formatDate(post.updatedAt ?? post.createdAt);
           {{ post.metadataDescription }}
         </p>
       </div>
+      <PostTags :tags="post.tags" class="mb-3"></PostTags>
       <footer class="mt-auto flex items-center justify-between gap-2">
         <Button :to="`/blog/${post.slug}`" size="sm" variant="secondary">
           Read blog

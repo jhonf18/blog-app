@@ -26,7 +26,7 @@ import type Toast from "~/components/common/Toast.vue";
 
 const { getAllPosts, deletePost, setVisibility } = useFetchPost();
 
-const { error, posts } = await getAllPosts({ server: true });
+const { error, posts } = await getAllPosts();
 
 if (error) {
   posts.value = [];

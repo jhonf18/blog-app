@@ -1,6 +1,9 @@
 // TODO: Write the implementation completely, gives the type of the succesfull data
 
-import type { HTTPMethod } from "~/types/composables/IFetchApi";
+import type {
+  HTTPMethod,
+  IPagination,
+} from "~/types/composables/IFetchApi";
 import type { IErrorFetchData } from "~/types/IError";
 
 export const useApiFetch = () => {
@@ -15,6 +18,7 @@ export const useApiFetch = () => {
     publicRequest = false
   ): Promise<{
     data: T | null;
+    pagination: IPagination | null;
     error: IErrorFetchData | null;
     completeError: any | null;
     loading: Ref<boolean>;
@@ -23,11 +27,13 @@ export const useApiFetch = () => {
 
     let response: {
       data: T | null;
+      pagination: IPagination | null;
       error: IErrorFetchData | null;
       completeError: any | null;
       loading: Ref<boolean>;
     } = {
       data: null,
+      pagination: null,
       error: null,
       completeError: null,
       loading,
@@ -56,10 +62,11 @@ export const useApiFetch = () => {
 
       const data = await $fetch<{
         success: boolean;
-        result: { data: T; status_code: number };
+        result: { data: T; status_code: number; pagination?: IPagination };
       }>(url, fetchOptions);
 
       response.data = data.result.data;
+      response.pagination = data.result.pagination ?? null;
     } catch (error: any) {
       let errorApp: IErrorFetchData = {
         code: "SERVER_INTERNAL_ERROR",

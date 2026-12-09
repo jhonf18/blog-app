@@ -31,3 +31,11 @@ export type IPostWithTotals = Omit<IPost, "content"> & {
   totalViews: number;
   totalShares: number;
 };
+
+// Filters and pagination of the posts lists
+export type IPostsQuery = {
+  search?: string;
+  tag?: string;
+  page?: number;
+  limit?: number;
+};

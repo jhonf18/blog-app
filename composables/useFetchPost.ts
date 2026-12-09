@@ -1,8 +1,10 @@
 import type {
   ICreatePostInput,
   IPost,
+  IPostsQuery,
   IPostWithTotals,
 } from "~/types/composables/IFetchPost";
+import type { IPagination } from "~/types/composables/IFetchApi";
 
 export const useFetchPost = () => {
   const RESOURCE = "/posts";
@@ -28,23 +30,24 @@ export const useFetchPost = () => {
     };
   };
 
-  const getAllPosts = async (opts = {}, publicRequest = false) => {
+  const getAllPosts = async (
+    query: IPostsQuery = {},
+    publicRequest = false
+  ) => {
     const URL = publicRequest
       ? `${RESOURCE}/get-all-public`
       : `${RESOURCE}/get-all`;
 
-    const { data, error, loading } = await execute<IPostWithTotals[]>(
-      "GET",
-      URL,
-      opts,
-      publicRequest
-    );
+    const { data, pagination, error, loading } = await execute<
+      IPostWithTotals[]
+    >("GET", URL, { query }, publicRequest);
 
     let posts = ref<IPostWithTotals[]>([]);
     if (data) posts = ref(data);
 
     return {
       posts,
+      pagination: ref<IPagination | null>(pagination),
       loading,
       error,
     };

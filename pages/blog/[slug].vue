@@ -48,15 +48,7 @@ const hasClapped = ref(false);
     class="max-w-screen-md mx-auto px-4 mt-10 sm:mt-16 container-post"
   >
     <div class="border-t border-gray-200 pt-8">
-      <ul v-if="post.tags?.length" class="flex flex-wrap gap-2 mb-6">
-        <li
-          v-for="tag in post.tags"
-          :key="tag"
-          class="px-3 py-1 text-xs rounded-full bg-gray-100 text-gray-700"
-        >
-          {{ tag }}
-        </li>
-      </ul>
+      <PostTags :tags="post.tags ?? []" class="mb-6"></PostTags>
 
       <div class="flex flex-wrap items-center justify-between gap-4">
         <ClapButton
@@ -71,6 +63,12 @@ const hasClapped = ref(false);
       </div>
     </div>
   </section>
+
+  <RelatedPosts
+    v-if="post && post.tags?.length"
+    :post-id="post.id"
+    :tag="post.tags[0]"
+  ></RelatedPosts>
 
   <CommentSection v-if="post" :post-id="post.id"></CommentSection>
 </template>

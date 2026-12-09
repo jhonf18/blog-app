@@ -74,7 +74,7 @@ function getOpenGraph() {
     },
     {
       hid: "og:locale",
-      name: "og:locale",
+      property: "og:locale",
       content: metadata.settings.locale,
     },
   ];
@@ -86,11 +86,6 @@ function getTwitterCard() {
       hid: "twitter:card",
       name: "twitter:card",
       content: "summary_large_image",
-    },
-    {
-      hid: "twitter:url",
-      name: "twitter:url",
-      content: metadata.twitter.url,
     },
     {
       hid: "twitter:creator",

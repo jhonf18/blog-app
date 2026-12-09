@@ -15,8 +15,6 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      title: metadata.tags.title,
-      titleTemplate: metadata.tags.titleTemplate,
       htmlAttrs: {
         lang: metadata.settings.lang,
       },
@@ -53,6 +51,18 @@ export default defineNuxtConfig({
     url: process.env.BASE_APP_URL,
     name: metadata.tags.title,
     trailingSlash: true,
+  },
+  sitemap: {
+    // The posts are not static pages, so they are asked to the API
+    sources: ["/api/__sitemap__/urls"],
+    exclude: ["/admin/**"],
+  },
+  robots: {
+    rules: {
+      UserAgent: "*",
+      Disallow: metadata.settings.disallow,
+      Sitemap: `${process.env.BASE_APP_URL}/sitemap.xml`,
+    },
   },
   pinia: {
     storesDirs: ["./stores/**"],

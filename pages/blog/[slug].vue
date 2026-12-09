@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import { articleJsonLd } from "~/utils/metadata/articleJsonLd";
+
 const route = useRoute();
 const requestUrl = useRequestURL();
 const { getPostBySlug } = useFetchPost();
 
-const { post } = await getPostBySlug(
+const { post, error } = await getPostBySlug(
   route.params.slug as string,
   {
     server: true,
@@ -12,9 +14,11 @@ const { post } = await getPostBySlug(
 );
 
 if (!post.value) {
+  // Fatal, so the error page is also shown when navigating in the browser
   throw createError({
-    statusCode: 404,
+    statusCode: error?.statusCode ?? 404,
     statusMessage: "Post Not Found",
+    fatal: true,
   });
 }
 
@@ -25,6 +29,36 @@ const breadcrumbItems = [
 ];
 
 const postUrl =`${requestUrl.origin}/blog/${post.value.slug}`;
+
+// Address of the post for the search engines, with the same format of the sitemap
+const siteUrl = (useSiteConfig().url || requestUrl.origin).replace(/\/$/, "");
+const canonicalUrl = `${siteUrl}/blog/${post.value.slug}/`;
+
+useSeoMeta({
+  title: post.value.title,
+  description: post.value.metadataDescription,
+  ogTitle: post.value.title,
+  ogDescription: post.value.metadataDescription,
+  ogImage: post.value.ogImage,
+  ogImageAlt: post.value.title,
+  ogUrl: canonicalUrl,
+  ogType: "article",
+  articlePublishedTime: post.value.createdAt,
+  articleModifiedTime: post.value.updatedAt ?? post.value.createdAt,
+  twitterCard: "summary_large_image",
+  twitterTitle: post.value.title,
+  twitterDescription: post.value.metadataDescription,
+  twitterImage: post.value.ogImage,
+});
+useHead({
+  link: [{ rel: "canonical", href: canonicalUrl }],
+  script: [
+    {
+      type: "application/ld+json",
+      innerHTML: articleJsonLd(post.value, canonicalUrl),
+    },
+  ],
+});
 // Shared by the post info (top) and the clap button (bottom)
 const totalClaps = ref(0);
 const hasClapped = ref(false);

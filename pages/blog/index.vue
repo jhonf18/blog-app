@@ -1,4 +1,11 @@
 <script setup lang="ts">
+useSeoMeta({
+  title: "Blog",
+  ogTitle: "Blog",
+  description: "All my latest posts and articles.",
+  ogDescription: "All my latest posts and articles.",
+});
+
 const route = useRoute();
 const router = useRouter();
 const { getAllPosts } = useFetchPost();

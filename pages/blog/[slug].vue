@@ -27,6 +27,7 @@ const breadcrumbItems = [
 const postUrl =`${requestUrl.origin}/blog/${post.value.slug}`;
 // Shared by the post info (top) and the clap button (bottom)
 const totalClaps = ref(0);
+const hasClapped = ref(false);
 </script>
 <template>
   <main class="max-w-screen-md mx-auto px-4 my-6 sm:my-10 mt-8 sm:mt-16 container-post" v-if="post">
@@ -35,6 +36,7 @@ const totalClaps = ref(0);
       :updated-at="post.updatedAt"
       :reading-time="post.readingTime"
       :total-claps="totalClaps"
+      :has-clapped="hasClapped"
       :url="postUrl"
       :title="post.title"
     ></PostInfo>
@@ -57,7 +59,11 @@ const totalClaps = ref(0);
       </ul>
 
       <div class="flex flex-wrap items-center justify-between gap-4">
-        <ClapButton :post-id="post.id" v-model:total="totalClaps"></ClapButton>
+        <ClapButton
+          :post-id="post.id"
+          v-model:total="totalClaps"
+          v-model:clapped="hasClapped"
+        ></ClapButton>
         <div class="flex items-center gap-3">
           <span class="text-sm text-gray-600">Share</span>
           <ShareButtons :url="postUrl" :title="post.title"></ShareButtons>

@@ -3,6 +3,7 @@ const props = defineProps<{
   updatedAt?: string;
   readingTime: number;
   totalClaps: number;
+  hasClapped?: boolean;
   url: string;
   title: string;
 }>();
@@ -25,7 +26,12 @@ const formattedUpdatedAt = computed(() => formatDate(props.updatedAt));
         {{ readingTime }} min read
       </span>
       <span class="flex items-center">
-        <Icon size="1.1rem" name="tabler:heart-check" class="mr-1"></Icon>
+        <Icon
+          size="1.1rem"
+          name="tabler:heart-check"
+          class="mr-1"
+          :class="{ 'text-secondary': hasClapped }"
+        ></Icon>
         {{ totalClaps }} {{ totalClaps === 1 ? "clap" : "claps" }}
       </span>
     </div>

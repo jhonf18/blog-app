@@ -4,6 +4,8 @@ import type { IClap } from "~/types/composables/IFetchClap";
 
 const props = defineProps<{ postId: string }>();
 const totalModel = defineModel<number>("total", { default: 0 });
+// True when the current user has clapped the post
+const clappedModel = defineModel<boolean>("clapped", { default: false });
 
 const { getClapsByPost, addClaps } = useFetchClap();
 const claps = ref<IClap[]>([]);
@@ -36,8 +38,9 @@ const { total, myClaps, reachedLimit, clap } = useClapCounter(
   saveClaps
 );
 
-// The total is also shown at the top of the post
+// The total and the user claps are also shown at the top of the post
 watch(total, (value) => (totalModel.value = value));
+watch(myClaps, (value) => (clappedModel.value = value > 0));
 
 onMounted(async () => {
   const { claps: loaded, error } = await getClapsByPost(props.postId);
@@ -65,7 +68,11 @@ onMounted(async () => {
         aria-label="Clap for this post"
         @click="clap"
       >
-        <Icon size="1.4rem" name="tabler:heart-check"></Icon>
+        <Icon
+          size="1.4rem"
+          name="tabler:heart-check"
+          :class="{ 'text-secondary': myClaps }"
+        ></Icon>
       </button>
     </SignedIn>
     <SignedOut>

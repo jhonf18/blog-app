@@ -2,13 +2,6 @@
 const { getAllPosts } = useFetchPost();
 
 const { error, posts } = await getAllPosts({ server: true }, true);
-
-if (error) {
-  throw createError({
-    statusCode: 404,
-    statusMessage: "Post Not Found",
-  });
-}
 </script>
 
 <template>
@@ -21,6 +14,11 @@ if (error) {
   </div>
 
   <main class="container grid grid-cols-1 gap-6 sm:gap-8 p-4 mb-8">
+    <div v-if="error" class="mx-auto w-full max-w-screen-md">
+      <Alert variant="danger">
+        The posts could not be loaded. {{ error.message }}
+      </Alert>
+    </div>
     <PostCard v-for="post in posts" :key="post.id" :post="post"></PostCard>
   </main>
 </template>

@@ -9,7 +9,7 @@ const itemsBreadcrumb = reactive([
   { name: "Create", current: true, to: "/" },
 ]);
 
-const defaultDataPostInput = {
+const getDefaultDataPostInput = () => ({
   title: "",
   slug: "",
   ogImage: "",
@@ -17,12 +17,15 @@ const defaultDataPostInput = {
   content: '<h1 style="text-align: center">Blog title ...</h1>',
   tagsText: "",
   visible: false,
-};
+});
 
-let postInput = reactive(defaultDataPostInput);
+const postInput = reactive(getDefaultDataPostInput());
 
 const tags = computed(() =>
-  postInput.tagsText.split(",").map((tag) => tag.trim())
+  postInput.tagsText
+    .split(",")
+    .map((tag) => tag.trim())
+    .filter(Boolean)
 );
 
 const toast = reactive({
@@ -54,7 +57,7 @@ const onCreatePost = async () => {
 };
 
 const resetInput = () => {
-  postInput = reactive(defaultDataPostInput);
+  Object.assign(postInput, getDefaultDataPostInput());
 };
 </script>
 
@@ -102,7 +105,7 @@ const resetInput = () => {
           <div>
             <Input
               label="Write a short description for the post"
-              type="url"
+              type="text"
               inputId="input-metadata-create-post"
               placeholder="Write a description for the post"
               size="md"

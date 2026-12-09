@@ -39,7 +39,10 @@ if (Array.isArray(post.value.tags)) {
 }
 
 const tags = computed(() =>
-  postInput.tagsText.split(",").map((tag) => tag.trim())
+  postInput.tagsText
+    .split(",")
+    .map((tag) => tag.trim())
+    .filter(Boolean)
 );
 
 const processingRequest = ref(false);
@@ -51,12 +54,11 @@ const toastRef = ref<InstanceType<typeof Toast> | null>(null);
 const onUpdatePost = async () => {
   if (processingRequest.value) return;
 
+  processingRequest.value = true;
   const { error } = await updatePost(post?.value?.id as string, {
     ...postInput,
     tags: tags.value,
   });
-
-  processingRequest.value = true;
 
   if (error) {
     toast.text = error.message;
@@ -114,7 +116,7 @@ const onUpdatePost = async () => {
           <div>
             <Input
               label="Write a short description for the post"
-              type="url"
+              type="text"
               inputId="input-metadata-create-post"
               placeholder="Write a description for the post"
               size="md"

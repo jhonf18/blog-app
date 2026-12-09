@@ -20,7 +20,7 @@ export default defineNuxtConfig({
       htmlAttrs: {
         lang: metadata.settings.lang,
       },
-      meta: [...metadataStatic(), ...metadataStatic()],
+      meta: [...metadataStatic()],
       link: [...(linkedExternalResources as any)],
     },
   },

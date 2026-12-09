@@ -47,9 +47,9 @@ const handleClickOutside = () => {
 
 const emit = defineEmits(["selectedItem", "input"]);
 
-const setResult = (result: any) => {
+const setResult = (result: Data) => {
   emit("selectedItem", result);
-  search.value = clearAutoField ? "" : result.name;
+  search.value = clearAutoField ? "" : result.title;
   results.value = [];
   isOpen.value = false;
 };

@@ -1,6 +1,7 @@
 import type {
   ICreatePostInput,
   IPost,
+  IPostCounters,
   IPostsQuery,
   IPostWithTotals,
 } from "~/types/composables/IFetchPost";
@@ -130,6 +131,30 @@ export const useFetchPost = () => {
     };
   };
 
+  const addToCounter = async (
+    postId: string,
+    action: "add-view" | "add-share"
+  ) => {
+    const { data, error, loading } = await execute<IPostCounters>(
+      "POST",
+      `${RESOURCE}/${postId}/${action}`,
+      {},
+      true
+    );
+
+    const counters = ref<IPostCounters | null>(data);
+
+    return {
+      counters,
+      loading,
+      error,
+    };
+  };
+
+  const addView = (postId: string) => addToCounter(postId, "add-view");
+
+  const addShare = (postId: string) => addToCounter(postId, "add-share");
+
   return {
     createPost,
     getAllPosts,
@@ -137,5 +162,7 @@ export const useFetchPost = () => {
     updatePost,
     deletePost,
     setVisibility,
+    addView,
+    addShare,
   };
 };

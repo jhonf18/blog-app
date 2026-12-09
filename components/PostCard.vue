@@ -63,7 +63,12 @@ const formattedDate = formatDate(post.updatedAt ?? post.createdAt);
           Read blog
           <Icon size="1.1rem" name="tabler:arrow-right"></Icon>
         </Button>
-        <ShareButtons :url="postUrl" :title="post.title" compact></ShareButtons>
+        <ShareButtons
+          :post-id="post.id"
+          :url="postUrl"
+          :title="post.title"
+          compact
+        ></ShareButtons>
       </footer>
     </div>
   </article>

@@ -9,7 +9,28 @@
     </p>
     <main class="mt-6 px-4 mb-6">
       <div class="relative overflow-x-auto border sm:rounded-lg px-6 bg-white">
-        <h2 class="py-5">Posts</h2>
+        <div class="flex flex-wrap items-center justify-between gap-3 py-5">
+          <h2>Posts</h2>
+          <form
+            role="search"
+            class="w-full sm:w-80"
+            @submit.prevent="applySearch"
+          >
+            <Input
+              :model-value="search"
+              type="search"
+              input-id="search-posts"
+              label=""
+              name="search"
+              autocomplete="off"
+              placeholder="Search by title, description or tag..."
+              @update:model-value="onSearch"
+            ></Input>
+          </form>
+        </div>
+        <Alert v-if="data?.error" variant="danger">
+          The posts could not be loaded. {{ data.error.message }}
+        </Alert>
         <ManagePostsTable
           :posts="posts"
           @delete-post="onDeletePost"
@@ -23,14 +44,36 @@
 
 <script setup lang="ts">
 import type Toast from "~/components/common/Toast.vue";
+import type { IPostWithTotals } from "~/types/composables/IFetchPost";
 
+const route = useRoute();
+const router = useRouter();
 const { getAllPosts, deletePost, setVisibility } = useFetchPost();
 
-const { error, posts } = await getAllPosts();
+const urlSearch = computed(() => parsePostsQuery(route.query).search ?? "");
+const { search, onSearch, applySearch } = useSearchInput(
+  () => urlSearch.value,
+  (text) => router.replace({ query: text ? { search: text } : {} })
+);
 
-if (error) {
-  posts.value = [];
-}
+const { data } = await useAsyncData(
+  "admin-posts",
+  async () => {
+    const { posts, error } = await getAllPosts({
+      search: urlSearch.value || undefined,
+    });
+
+    return { posts: posts.value, error };
+  },
+  { watch: [urlSearch] }
+);
+
+const posts = computed(() => data.value?.posts ?? []);
+
+// Changes the list without asking for it again
+const setPosts = (list: IPostWithTotals[]): void => {
+  data.value = { error: null, ...data.value, posts: list };
+};
 
 const toast = reactive({
   text: "",
@@ -50,9 +93,7 @@ const onDeletePost = async (postId: string) => {
     toast.text = errorToDelete.message;
     toast.type = "error";
   } else {
-    posts.value = posts.value.filter((post) => {
-      return post.id !== postId;
-    });
+    setPosts(posts.value.filter((post) => post.id !== postId));
     toast.text = "Post deleted successfully";
     toast.type = "success";
   }
@@ -75,12 +116,11 @@ const onSetVisibilityPost = async (postId: string, visible: boolean) => {
       visible ? "public" : "private"
     } successfully`;
     toast.type = "success";
-    posts.value = posts.value.map((post) => {
-      if (post.id === postId) {
-        return { ...post, visible };
-      }
-      return post;
-    });
+    setPosts(
+      posts.value.map((post) =>
+        post.id === postId ? { ...post, visible } : post
+      )
+    );
   }
 
   toastRef.value?.show();

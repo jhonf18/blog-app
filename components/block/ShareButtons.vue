@@ -2,7 +2,14 @@
 import type Toast from "~/components/common/Toast.vue";
 
 // `compact` only shows a share button and a copy link button (used in the post cards)
-const props = defineProps<{ url: string; title: string; compact?: boolean }>();
+const props = defineProps<{
+  postId: string;
+  url: string;
+  title: string;
+  compact?: boolean;
+}>();
+
+const { countShare } = usePostCounters(props.postId);
 
 const toast = reactive({
   text: "",
@@ -51,6 +58,7 @@ const networks = computed(() => [
 const shareNatively = async (): Promise<void> => {
   try {
     await navigator.share({ title: props.title, url: props.url });
+    countShare();
   } catch {
     // The user closed the share menu
   }
@@ -68,9 +76,15 @@ const copyLink = async (): Promise<void> => {
   try {
     await navigator.clipboard.writeText(props.url);
     showToast("Link copied to the clipboard!", "success");
+    countShare();
   } catch {
     showToast("The link could not be copied.", "error");
   }
+};
+
+const onOpenNetwork = (): void => {
+  menuOpen.value = false;
+  countShare();
 };
 
 const buttonClass =
@@ -103,7 +117,7 @@ const buttonClass =
           :class="buttonClass"
           :title="`Share on ${network.name}`"
           :aria-label="`Share on ${network.name}`"
-          @click="menuOpen = false"
+          @click="onOpenNetwork"
         >
           <Icon size="1.2rem" :name="network.icon"></Icon>
         </a>
@@ -139,6 +153,7 @@ const buttonClass =
       :class="buttonClass"
       :title="`Share on ${network.name}`"
       :aria-label="`Share on ${network.name}`"
+      @click="onOpenNetwork"
     >
       <Icon size="1.2rem" :name="network.icon"></Icon>
     </a>

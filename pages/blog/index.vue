@@ -1,6 +1,4 @@
 <script setup lang="ts">
-const SEARCH_DELAY_MS = 300;
-
 const route = useRoute();
 const router = useRouter();
 const { getAllPosts } = useFetchPost();
@@ -31,48 +29,17 @@ const { data, status } = await useAsyncData(
   }
 );
 
-const search = ref(filters.value.search ?? "");
-// Last text written in the URL by the input
-let appliedSearch = search.value.trim();
-let searchTimer: ReturnType<typeof setTimeout> | undefined;
-
-const applySearch = (): void => {
-  clearTimeout(searchTimer);
-
-  const text = search.value.trim();
-  if (text === (filters.value.search ?? "")) return;
-
-  appliedSearch = text;
-  // A new search starts in the first page. Replace avoids one history entry per word
-  router.replace(toBlogLocation({ search: text, tag: filters.value.tag }));
-};
-
-const onSearch = (value: string): void => {
-  search.value = value;
-  clearTimeout(searchTimer);
-  searchTimer = setTimeout(applySearch, SEARCH_DELAY_MS);
-};
-
-// Updates the input when the URL changes by other means (back button or links)
-watch(
+// A new search starts in the first page. Replace avoids one history entry per word
+const { search, onSearch, applySearch } = useSearchInput(
   () => filters.value.search ?? "",
-  (value) => {
-    if (value === appliedSearch) return;
-
-    clearTimeout(searchTimer);
-    appliedSearch = value;
-    search.value = value;
-  }
+  (text) =>
+    router.replace(toBlogLocation({ search: text, tag: filters.value.tag }))
 );
 
 // Vue Router does not scroll when only the query changes
 watch([() => filters.value.tag, () => filters.value.page], () => {
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
-
-// A pending search must not take the user back to the list
-onBeforeRouteLeave(() => clearTimeout(searchTimer));
-onBeforeUnmount(() => clearTimeout(searchTimer));
 </script>
 
 <template>

@@ -24,13 +24,17 @@ export type IPost = {
   updatedAt?: string;
 };
 
-// A post of a list. The lists come without the content and are the only ones with the totals
-export type IPostWithTotals = Omit<IPost, "content"> & {
-  totalClaps: number;
-  totalComments: number;
+export type IPostCounters = {
   totalViews: number;
   totalShares: number;
 };
+
+// A post of a list. The lists come without the content and are the only ones with the totals
+export type IPostWithTotals = Omit<IPost, "content"> &
+  IPostCounters & {
+    totalClaps: number;
+    totalComments: number;
+  };
 
 // Filters and pagination of the posts lists
 export type IPostsQuery = {

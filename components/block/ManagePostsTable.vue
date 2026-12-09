@@ -14,6 +14,53 @@ const ROUTES = {
   edit: "/admin/edit-post/",
 };
 
+type ISortKey =
+  | "title"
+  | "createdAt"
+  | "totalViews"
+  | "totalClaps"
+  | "totalComments"
+  | "totalShares";
+
+const COLUMNS: { label: string; key?: ISortKey }[] = [
+  { label: "Post Title", key: "title" },
+  { label: "Tags" },
+  { label: "Date", key: "createdAt" },
+  { label: "Views", key: "totalViews" },
+  { label: "Claps", key: "totalClaps" },
+  { label: "Comments", key: "totalComments" },
+  { label: "Shares", key: "totalShares" },
+];
+
+// The newest posts first, as the server sends them
+const sort = ref<{ key: ISortKey; ascending: boolean }>({
+  key: "createdAt",
+  ascending: false,
+});
+
+// The second click on a column inverts its order. The texts start from A, the rest from the highest
+const sortBy = (key: ISortKey): void => {
+  sort.value = {
+    key,
+    ascending:
+      sort.value.key === key ? !sort.value.ascending : key === "title",
+  };
+};
+
+const sortedPosts = computed(() => {
+  const { key, ascending } = sort.value;
+  const direction = ascending ? 1 : -1;
+
+  return [...posts].sort((first, second) => {
+    const difference =
+      key === "title" || key === "createdAt"
+        ? first[key].localeCompare(second[key])
+        : first[key] - second[key];
+
+    return difference * direction;
+  });
+});
+
 const modalDeletePostRef = ref<InstanceType<typeof Modal> | null>(null);
 let post = ref<IPostWithTotals | null>(null);
 
@@ -47,29 +94,69 @@ const onCloseModalSetVisibility = (from?: string) => {
   <table class="w-full text-sm text-left rtl:text-right text-gray-500">
     <thead class="text-sm uppercase border-b border-t">
       <tr>
-        <th scope="col" class="py-3.5 w-4/12">Post Title</th>
-        <th scope="col" class="py-3.5 w-3/12">Tags</th>
-        <th scope="col" class="py-3.5 w-2/12">Date</th>
-        <th scope="col" class="py-3.5 w-1/12">Public</th>
-        <th scope="col" class="py-3.5 text-center w-1/12">Preview</th>
-        <th scope="col" class="py-3.5 text-center w-1/12">Actions</th>
+        <th
+          v-for="column in COLUMNS"
+          :key="column.label"
+          scope="col"
+          class="py-3.5 px-2 first:pl-0"
+          :aria-sort="
+            column.key === sort.key
+              ? sort.ascending
+                ? 'ascending'
+                : 'descending'
+              : undefined
+          "
+        >
+          <button
+            v-if="column.key"
+            type="button"
+            class="flex items-center gap-1 uppercase font-bold hover:text-primary"
+            :title="`Sort by ${column.label.toLowerCase()}`"
+            @click="sortBy(column.key)"
+          >
+            {{ column.label }}
+            <Icon
+              :name="
+                column.key !== sort.key
+                  ? 'tabler:selector'
+                  : sort.ascending
+                  ? 'tabler:chevron-up'
+                  : 'tabler:chevron-down'
+              "
+              size="14"
+            ></Icon>
+          </button>
+          <template v-else>{{ column.label }}</template>
+        </th>
+        <th scope="col" class="py-3.5 px-2">Public</th>
+        <th scope="col" class="py-3.5 px-2 text-center">Preview</th>
+        <th scope="col" class="py-3.5 px-2 text-center">Actions</th>
       </tr>
     </thead>
     <tbody>
-      <tr class="border-b" v-for="post in posts" :key="post.id">
+      <tr v-if="!sortedPosts.length">
+        <td :colspan="COLUMNS.length + 3" class="py-6 text-center">
+          No posts found.
+        </td>
+      </tr>
+      <tr class="border-b" v-for="post in sortedPosts" :key="post.id">
         <th
           scope="row"
-          class="py-4 font-medium text-gray-900 whitespace-pre-wrap"
+          class="py-4 pr-2 min-w-[12rem] font-medium text-gray-900 whitespace-pre-wrap"
         >
           {{ post.title }}
         </th>
-        <td class="py-4 text-gray-900">
+        <td class="py-4 px-2 text-gray-900">
           {{ post.tags.join(", ") }}
         </td>
-        <td class="py-4 text-gray-900">
-          {{ formatDate(post.createdAt, "full") }}
+        <td class="py-4 px-2 text-gray-900 whitespace-nowrap">
+          {{ formatDate(post.createdAt) }}
         </td>
-        <td class="py-4 text-gray-900 pl-4">
+        <td class="py-4 px-2 text-gray-900">{{ post.totalViews }}</td>
+        <td class="py-4 px-2 text-gray-900">{{ post.totalClaps }}</td>
+        <td class="py-4 px-2 text-gray-900">{{ post.totalComments }}</td>
+        <td class="py-4 px-2 text-gray-900">{{ post.totalShares }}</td>
+        <td class="py-4 px-2 text-gray-900">
           <span
             class="cursor-pointer hover:text-primary transition-colors duration-200"
             @click="openModalSetVisibility(post)"
@@ -93,7 +180,7 @@ const onCloseModalSetVisibility = (from?: string) => {
             ></Icon>
           </span>
         </td>
-        <td class="py-4 text-center">
+        <td class="py-4 px-2 text-center">
           <nuxt-link
             title="Click to go to the preview of the post"
             :to="`${ROUTES.preview}${post.slug}`"
@@ -105,7 +192,7 @@ const onCloseModalSetVisibility = (from?: string) => {
             ></Icon>
           </nuxt-link>
         </td>
-        <td class="py-4">
+        <td class="py-4 pl-2">
           <span class="flex justify-center w-full">
             <Button
               :to="`${ROUTES.edit}${post.slug}`"

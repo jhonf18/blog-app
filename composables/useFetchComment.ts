@@ -78,9 +78,43 @@ export const useFetchComment = () => {
     };
   };
 
+  const updateComment = async (
+    postId: string,
+    commentId: string,
+    content: string
+  ) => {
+    const { data, error, loading } = await execute<IRawComment>(
+      "PUT",
+      `${RESOURCE}/${postId}/update-comment/${commentId}`,
+      { body: { content } }
+    );
+
+    const comment = ref<IComment | null>(data ? normalizeComment(data) : null);
+
+    return {
+      comment,
+      loading,
+      error,
+    };
+  };
+
+  const deleteComment = async (postId: string, commentId: string) => {
+    const { error, loading } = await execute(
+      "DELETE",
+      `${RESOURCE}/${postId}/delete-comment/${commentId}`
+    );
+
+    return {
+      loading,
+      error,
+    };
+  };
+
   return {
     getCommentsByPost,
     createComment,
     replyComment,
+    updateComment,
+    deleteComment,
   };
 };

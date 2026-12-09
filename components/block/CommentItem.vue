@@ -9,12 +9,19 @@ const props = withDefaults(
     // Replies grouped by the id of their parent comment
     childrenByParent: Map<string, IComment[]>;
     onReply: (parentId: string, content: string) => Promise<boolean>;
+    onEdit: (commentId: string, content: string) => Promise<boolean>;
+    // Asks for confirmation before deleting
+    onDelete: (comment: IComment) => void;
     depth?: number;
   }>(),
   { depth: 0 }
 );
 
 const { isSignedIn } = useUser();
+const { userId } = useAuth();
+
+const isOwn = computed(() => props.comment.user.id === userId.value);
+const editing = ref(false);
 
 const replies = computed(() => props.childrenByParent.get(props.comment.id) ?? []);
 // Replies and the reply form stay hidden until the reply button is clicked
@@ -61,6 +68,12 @@ const canToggle = computed(() => isSignedIn.value || replies.value.length > 0);
 // The panel stays open after replying so the new reply is visible
 const reply = (content: string): Promise<boolean> =>
   props.onReply(props.comment.id, content);
+
+const saveEdit = async (content: string): Promise<boolean> => {
+  const saved = await props.onEdit(props.comment.id, content);
+  if (saved) editing.value = false;
+  return saved;
+};
 </script>
 
 <template>
@@ -90,19 +103,47 @@ const reply = (content: string): Promise<boolean> =>
       </div>
     </div>
 
-    <EditorView :model-value="comment.content"></EditorView>
+    <CommentForm
+      v-if="editing"
+      :on-submit="saveEdit"
+      :on-cancel="() => (editing = false)"
+      :initial-content="comment.content"
+      placeholder="Edit your comment..."
+      submit-label="Save"
+    ></CommentForm>
+    <EditorView v-else :model-value="comment.content"></EditorView>
 
-    <button
-      v-if="canToggle"
-      type="button"
-      class="text-sm text-gray-600 hover:text-gray-900 mt-1"
-      @click="showReplies = !showReplies"
-    >
-      {{ showReplies ? "Hide" : "Reply" }}
-      <span v-if="!showReplies && replies.length" class="text-xs text-gray-500">
-        ({{ replies.length }})
-      </span>
-    </button>
+    <div class="flex items-center gap-4 mt-1">
+      <button
+        v-if="canToggle"
+        type="button"
+        class="text-sm text-gray-600 hover:text-gray-900"
+        @click="showReplies = !showReplies"
+      >
+        {{ showReplies ? "Hide" : "Reply" }}
+        <span v-if="!showReplies && replies.length" class="text-xs text-gray-500">
+          ({{ replies.length }})
+        </span>
+      </button>
+      <template v-if="isOwn && !editing">
+        <button
+          type="button"
+          class="text-sm text-gray-600 hover:text-gray-900"
+          @click="editing = true"
+        >
+          Edit
+        </button>
+        <!-- A comment with replies cannot be deleted -->
+        <button
+          v-if="!replies.length"
+          type="button"
+          class="text-sm text-gray-600 hover:text-red-600"
+          @click="onDelete(comment)"
+        >
+          Delete
+        </button>
+      </template>
+    </div>
 
     <div v-if="showReplies && isSignedIn" class="mt-3">
       <CommentForm
@@ -119,6 +160,8 @@ const reply = (content: string): Promise<boolean> =>
         :comment="child"
         :children-by-parent="childrenByParent"
         :on-reply="onReply"
+        :on-edit="onEdit"
+        :on-delete="onDelete"
         :depth="depth + 1"
       ></CommentItem>
     </div>

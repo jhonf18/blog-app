@@ -5,14 +5,19 @@ const props = withDefaults(
     onSubmit: (content: string) => Promise<boolean>;
     placeholder?: string;
     submitLabel?: string;
+    // Content of the comment that is being edited
+    initialContent?: string;
+    // The cancel button is only shown when this is given
+    onCancel?: () => void;
   }>(),
   {
     placeholder: "Write your comment here...",
     submitLabel: "Comment",
+    initialContent: "",
   }
 );
 
-const content = ref("");
+const content = ref(props.initialContent);
 // The editor only reads its value on creation, so a new key resets it
 const editorKey = ref(0);
 const processingRequest = ref(false);
@@ -58,6 +63,14 @@ const submit = async (): Promise<void> => {
         @click="submit"
       >
         {{ submitLabel }}
+      </Button>
+      <Button
+        v-if="onCancel"
+        variant="outline-secondary"
+        class="mr-2"
+        @click="onCancel"
+      >
+        Cancel
       </Button>
     </div>
   </div>

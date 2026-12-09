@@ -23,5 +23,9 @@ onBeforeMount(() => {
 </script>
 
 <template>
-  <TiptapEditorContent :editor="editor" class="editor-view" />
+  <!-- The wrapper is needed: on unmount TipTap replaces its element with a copy,
+       and without it the copy stays in the page -->
+  <div>
+    <TiptapEditorContent :editor="editor" class="editor-view" />
+  </div>
 </template>

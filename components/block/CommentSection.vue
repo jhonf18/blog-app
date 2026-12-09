@@ -1,10 +1,17 @@
 <script setup lang="ts">
+import type Modal from "~/components/common/Modal.vue";
 import type Toast from "~/components/common/Toast.vue";
 import type { IComment } from "~/types/composables/IFetchComment";
 
 const props = defineProps<{ postId: string }>();
 
-const { getCommentsByPost, createComment, replyComment } = useFetchComment();
+const {
+  getCommentsByPost,
+  createComment,
+  replyComment,
+  updateComment,
+  deleteComment,
+} = useFetchComment();
 
 const comments = ref<IComment[]>([]);
 const loading = ref(true);
@@ -79,6 +86,66 @@ const onReplyComment = async (
   return true;
 };
 
+const onEditComment = async (
+  commentId: string,
+  content: string
+): Promise<boolean> => {
+  const { comment, error } = await updateComment(
+    props.postId,
+    commentId,
+    content
+  );
+
+  if (error || !comment.value) {
+    showToast(error?.message ?? "The comment could not be updated.", "error");
+    return false;
+  }
+
+  // The server sanitizes the content, so the saved one is shown
+  const saved = comment.value.content;
+  comments.value = comments.value.map((current) =>
+    current.id === commentId ? { ...current, content: saved } : current
+  );
+  showToast("Comment updated successfully!", "success");
+  return true;
+};
+
+const modalDeleteRef = ref<InstanceType<typeof Modal> | null>(null);
+const commentToDelete = ref<IComment | null>(null);
+const processingRequest = ref(false);
+
+const openDeleteModal = (comment: IComment): void => {
+  commentToDelete.value = comment;
+  modalDeleteRef.value?.open();
+};
+
+const onCloseModalDelete = async (from?: string): Promise<void> => {
+  const comment = commentToDelete.value;
+  if (from !== "button" || !comment || processingRequest.value) return;
+
+  processingRequest.value = true;
+  const { error } = await deleteComment(props.postId, comment.id);
+
+  if (error) {
+    showToast(error.message, "error");
+
+    // The list is outdated: someone replied or the comment no longer exists
+    if (["COMMENT_HAS_REPLIES", "COMMENT_NOT_FOUND"].includes(error.code)) {
+      const { comments: loaded, error: loadError } = await getCommentsByPost(
+        props.postId
+      );
+      if (!loadError) comments.value = loaded.value;
+    }
+  } else {
+    comments.value = comments.value.filter(
+      (current) => current.id !== comment.id
+    );
+    showToast("Comment deleted successfully!", "success");
+  }
+
+  processingRequest.value = false;
+};
+
 onMounted(loadComments);
 </script>
 
@@ -116,8 +183,24 @@ onMounted(loadComments);
         :comment="comment"
         :children-by-parent="childrenByParent"
         :on-reply="onReplyComment"
+        :on-edit="onEditComment"
+        :on-delete="openDeleteModal"
       ></CommentItem>
     </div>
   </section>
+  <Modal
+    size="sm"
+    footer-button-text="Delete comment"
+    ref="modalDeleteRef"
+    @close="onCloseModalDelete"
+  >
+    <div class="flex flex-col">
+      <h3>Delete comment</h3>
+      <p class="mt-4">
+        Are you sure you want to delete this comment? This action is
+        irreversible.
+      </p>
+    </div>
+  </Modal>
   <Toast ref="toastRef" :text="toast.text" :type="toast.type"></Toast>
 </template>

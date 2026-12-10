@@ -210,7 +210,7 @@ const onClosedModalToSetLink = (from?: string) => {
       <Icon name="tabler:arrow-forward"></Icon>
     </button>
   </div>
-  <TiptapBubbleMenu :editor="editor" :keep-in-bounds="true">
+  <TiptapBubbleMenu v-if="editor" :editor="editor" :keep-in-bounds="true">
     <div class="bg-primary-dark text-white p-1.5 rounded" v-if="editor">
       <button
         @click="editor.chain().toggleBold().run()"

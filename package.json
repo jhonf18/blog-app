@@ -10,7 +10,7 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
-    "@clerk/nuxt": "^1.7.6",
+    "@clerk/nuxt": "^1.13.37",
     "@nuxtjs/robots": "^3.0.0",
     "@nuxtjs/sitemap": "^5.2.0",
     "@pinia/nuxt": "^0.5.1",

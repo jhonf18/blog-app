@@ -51,5 +51,9 @@
   },
   "overrides": {
     "vue": "latest"
+  },
+  "resolutions": {
+    "nuxt-svgo/svgo": "3.3.5",
+    "tar": "^8.1.6"
   }
 }

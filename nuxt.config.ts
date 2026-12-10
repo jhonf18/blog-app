@@ -60,11 +60,9 @@ export default defineNuxtConfig({
     exclude: ["/admin/**"],
   },
   robots: {
-    rules: {
-      UserAgent: "*",
-      Disallow: metadata.settings.disallow,
-      Sitemap: `${process.env.BASE_APP_URL}/sitemap.xml`,
-    },
+    // Applies to all the user agents
+    disallow: metadata.settings.disallow,
+    sitemap: `${process.env.BASE_APP_URL}/sitemap.xml`,
   },
   pinia: {
     storesDirs: ["./stores/**"],

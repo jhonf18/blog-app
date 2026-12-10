@@ -21,6 +21,9 @@ const { data: latestPosts } = await useAsyncData("latest-posts", async () => {
 });
 
 const featuredProjects = projects.slice(0, FEATURED_PROJECTS);
+
+// Off until the blog has posts and readers. Turn on with NUXT_PUBLIC_SHOW_MOST_READ=true
+const showMostRead = useRuntimeConfig().public.showMostRead === true;
 </script>
 
 <template>
@@ -56,6 +59,8 @@ const featuredProjects = projects.slice(0, FEATURED_PROJECTS);
         ></PostCard>
       </div>
     </section>
+
+    <MostReadPosts v-if="showMostRead"></MostReadPosts>
 
     <section
       v-if="featuredProjects.length"

@@ -63,12 +63,20 @@ useHead({
 const totalClaps = ref(0);
 const hasClapped = ref(false);
 
+// Element measured by the reading progress bar
+const postElement = ref<HTMLElement | null>(null);
+
 // The views are only counted in the browser
 const { counters, countView } = usePostCounters(post.value.id);
 onMounted(countView);
 </script>
 <template>
-  <main class="max-w-screen-md mx-auto px-4 my-6 sm:my-10 mt-8 sm:mt-16 container-post" v-if="post">
+  <ReadingProgress v-if="post" :target="postElement"></ReadingProgress>
+  <main
+    ref="postElement"
+    class="max-w-screen-md mx-auto px-4 my-6 sm:my-10 mt-8 sm:mt-16 container-post"
+    v-if="post"
+  >
     <Breadcrumb :items="breadcrumbItems" class="mb-8"></Breadcrumb>
     <PostInfo
       :post-id="post.id"

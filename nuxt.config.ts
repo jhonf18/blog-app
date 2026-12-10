@@ -10,6 +10,8 @@ export default defineNuxtConfig({
     public: {
       apiBaseUrl: process.env.BASE_API_URL,
       clerkPublishableKey: process.env.NUXT_PUBLIC_CLERK_PUBLISHABLE_KEY,
+      // Shows the "Most read" section in the home. Nuxt reads NUXT_PUBLIC_SHOW_MOST_READ
+      showMostRead: false,
     },
     clerkSecretKey: process.env.NUXT_CLERK_SECRET_KEY,
   },

@@ -13,6 +13,7 @@ import { Link as LinkTiptap } from "@tiptap/extension-link";
 import { Placeholder as PlaceholderTiptap } from "@tiptap/extension-placeholder";
 import { CodeBlockLowlight as CodeBlockLowlightTiptap } from "@tiptap/extension-code-block-lowlight";
 import { common, createLowlight } from "lowlight";
+import { CodeBlockWithCopy } from "~/utils/editor/codeBlockWithCopy";
 
 const lowlight = createLowlight(common);
 
@@ -55,7 +56,8 @@ export const useEditorApp = (
           rel: "noopener noreferrer",
         },
       }),
-      CodeBlockLowlightTiptap.configure({
+      // The read-only views also have a button to copy the code
+      (editable ? CodeBlockLowlightTiptap : CodeBlockWithCopy).configure({
         lowlight,
       }),
       PlaceholderTiptap.configure({

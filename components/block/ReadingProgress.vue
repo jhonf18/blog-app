@@ -30,17 +30,17 @@ onMounted(() => {
   if (typeof ResizeObserver === "function") {
     resizeObserver = new ResizeObserver(requestUpdate);
   }
+  // Not immediate: the server has no animation frames
+  watch(
+    () => props.target,
+    (target, previous) => {
+      if (previous) resizeObserver?.unobserve(previous);
+      if (target) resizeObserver?.observe(target);
+      requestUpdate();
+    },
+    { immediate: true, flush: "post" }
+  );
 });
-
-watch(
-  () => props.target,
-  (target, previous) => {
-    if (previous) resizeObserver?.unobserve(previous);
-    if (target) resizeObserver?.observe(target);
-    requestUpdate();
-  },
-  { immediate: true, flush: "post" }
-);
 
 onBeforeUnmount(() => {
   window.removeEventListener("scroll", requestUpdate);

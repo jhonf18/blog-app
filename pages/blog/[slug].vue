@@ -64,7 +64,7 @@ const totalClaps = ref(0);
 const hasClapped = ref(false);
 
 // Element measured by the reading progress bar
-const postElement = ref<HTMLElement | null>(null);
+const postElement = shallowRef<HTMLElement | null>(null);
 
 // The views are only counted in the browser
 const { counters, countView } = usePostCounters(post.value.id);

@@ -49,6 +49,24 @@ export default defineNuxtConfig({
   tiptap: {
     prefix: "Tiptap",
   },
+  vite: {
+    optimizeDeps: {
+      // Vite pre-bundles these extensions with their own copy of ProseMirror, while the rest of
+      // Tiptap uses the one of node_modules. With two copies the editor fails when it is created
+      exclude: [
+        "@tiptap/extension-code-block-lowlight",
+        "@tiptap/extension-mathematics",
+        "@tiptap/extension-placeholder",
+        "@tiptap/extension-subscript",
+        "@tiptap/extension-superscript",
+        "@tiptap/extension-task-item",
+        "@tiptap/extension-task-list",
+        "@tiptap/extension-text-align",
+        "@tiptap/extension-typography",
+        "@tiptap/extension-underline",
+      ],
+    },
+  },
   site: {
     url: process.env.BASE_APP_URL,
     name: metadata.tags.title,

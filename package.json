@@ -49,9 +49,6 @@
     "typescript": "^5.4.5",
     "vue-tsc": "^2.2.12"
   },
-  "overrides": {
-    "vue": "latest"
-  },
   "resolutions": {
     "nuxt-svgo/svgo": "3.3.5",
     "tar": "^8.1.6"

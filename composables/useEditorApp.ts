@@ -8,12 +8,22 @@ import { Subscript as SubscriptTiptap } from "@tiptap/extension-subscript";
 import { Superscript as SuperscriptTiptap } from "@tiptap/extension-superscript";
 import { Typography as TypographyTiptap } from "@tiptap/extension-typography";
 import { TextAlign as TextAlignTiptap } from "@tiptap/extension-text-align";
-import { Mathematics as MathematicsTiptap } from "@tiptap/extension-mathematics";
 import { Link as LinkTiptap } from "@tiptap/extension-link";
 import { Placeholder as PlaceholderTiptap } from "@tiptap/extension-placeholder";
 import { CodeBlockLowlight as CodeBlockLowlightTiptap } from "@tiptap/extension-code-block-lowlight";
 import { common, createLowlight } from "lowlight";
+import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import { CodeBlockWithCopy } from "~/utils/editor/codeBlockWithCopy";
+import {
+  BlockMathDollar,
+  InlineMathDollar,
+  guardInputRules,
+} from "~/utils/editor/mathematics";
+import {
+  MathSource,
+  editMathSource,
+  mathEditorProps,
+} from "~/utils/editor/mathSource";
 
 const lowlight = createLowlight(common);
 
@@ -28,13 +38,22 @@ export const useEditorApp = (
   classes: string,
   editable = true
 ) => {
+  // The formulas of the read-only views can't be edited
+  const onClickMath = editable
+    ? (node: ProseMirrorNode, pos: number): void =>
+        editMathSource(editor.value!, node, pos)
+    : undefined;
+
   const editor = useEditor({
     content: value(),
     editable: editable,
     extensions: [
-      TiptapStarterKit.configure({
-        codeBlock: false,
-      }),
+      // "guardInputRules" stops the autoformat inside the formulas
+      guardInputRules(
+        TiptapStarterKit.configure({
+          codeBlock: false,
+        })
+      ),
       ImageTiptap.configure({
         inline: true,
       }),
@@ -45,11 +64,18 @@ export const useEditorApp = (
       UnderlineTiptap,
       SubscriptTiptap,
       SuperscriptTiptap,
-      TypographyTiptap,
+      guardInputRules(TypographyTiptap),
       TextAlignTiptap.configure({
         types: ["heading", "paragraph", "image"],
       }),
-      MathematicsTiptap,
+      InlineMathDollar.configure({
+        onClick: onClickMath,
+      }),
+      BlockMathDollar.configure({
+        onClick: onClickMath,
+        katexOptions: { displayMode: true },
+      }),
+      MathSource,
       LinkTiptap.configure({
         HTMLAttributes: {
           class: "link cursor-pointer",
@@ -71,6 +97,7 @@ export const useEditorApp = (
       attributes: {
         class: classes,
       },
+      ...(editable ? mathEditorProps(() => editor.value!) : {}),
     },
   });
 

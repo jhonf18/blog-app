@@ -55,7 +55,7 @@ const submit = async (): Promise<void> => {
       v-model="content"
       :placeholder="placeholder"
     ></Editor>
-    <div class="flex flex-row-reverse mt-3">
+    <div class="flex flex-row-reverse flex-wrap items-center gap-y-2 mt-3">
       <Button
         variant="secondary"
         :loading="processingRequest"
@@ -72,6 +72,10 @@ const submit = async (): Promise<void> => {
       >
         Cancel
       </Button>
+      <p class="mr-auto text-xs text-gray-500">
+        Use <code class="px-1 rounded bg-gray-200">$…$</code> for inline math and
+        <code class="px-1 rounded bg-gray-200">$$…$$</code> for display math.
+      </p>
     </div>
   </div>
 </template>

@@ -178,25 +178,30 @@
     }
   }
 
-  .Tiptap-mathematics-editor {
-    @apply bg-gray-500 text-white font-mono py-1 px-1 rounded-sm;
-  }
+  .tiptap-mathematics-render {
+    @apply rounded-sm;
 
-  .Tiptap-mathematics-render {
-    @apply px-0.5;
+    &[data-type="inline-math"] {
+      @apply inline-block px-0.5;
+    }
 
-    &--editable {
+    &.tiptap-mathematics-render--editable {
       @apply cursor-pointer transition-colors duration-200;
 
       &:hover {
         @apply bg-gray-100;
       }
     }
+
+    &.ProseMirror-selectednode {
+      @apply outline outline-1 outline-secondary-light;
+    }
   }
 
-  .Tiptap-mathematics-editor,
-  .Tiptap-mathematics-render {
-    @apply rounded-sm inline-block;
+  /* The latex that KaTeX can't render */
+  .inline-math-error,
+  .block-math-error {
+    @apply font-mono text-sm text-red-600;
   }
 
   p.is-editor-empty:first-child::before {

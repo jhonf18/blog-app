@@ -19,6 +19,8 @@ export type IProfile = {
   // Address of the CV. With an empty one, the CV is not shown
   cvUrl: string;
   links: IProfileLink[];
+  // Email of the privacy page, written so the bots that collect addresses do not read it
+  contactEmail: string;
 };
 
 export type IProject = {

@@ -26,6 +26,7 @@ export const profile: IProfile = {
   ],
   // The file is in public/cv.pdf
   cvUrl: "/cv.pdf",
+  contactEmail: "prjhonf [at] gmail [dot] com",
   links: [
     {
       label: "GitHub",

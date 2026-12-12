@@ -24,8 +24,12 @@ useSeoMeta({
 </script>
 
 <template>
-  <div>
+  <!-- The page takes the free height, so the footer is at the bottom in short pages -->
+  <div class="flex flex-col min-h-screen">
     <Header></Header>
-    <slot></slot>
+    <div class="flex-1">
+      <slot></slot>
+    </div>
+    <Footer></Footer>
   </div>
 </template>

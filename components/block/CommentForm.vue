@@ -75,6 +75,10 @@ const submit = async (): Promise<void> => {
       <p class="mr-auto text-xs text-gray-500">
         Use <code class="px-1 rounded bg-gray-200">$…$</code> for inline math and
         <code class="px-1 rounded bg-gray-200">$$…$$</code> for display math.
+        <!-- In a new tab, so the comment being written is not lost -->
+        <nuxt-link to="/help#math" target="_blank" class="link">
+          Formatting help
+        </nuxt-link>
       </p>
     </div>
   </div>

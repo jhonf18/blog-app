@@ -45,7 +45,7 @@ function getMeta() {
     {
       hid: "copyright",
       name: "copyright",
-      content: `Derechos reservados por ${metadata.tags.author}`,
+      content: `All rights reserved by ${metadata.tags.author}`,
     },
     {
       hid: "language",

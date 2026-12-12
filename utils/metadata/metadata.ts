@@ -20,7 +20,7 @@ export const metadata = {
     robots: "index, follow",
     disallow: "/admin", //  separate pages with commas
     color: THEME.primary.DEFAULT,
-    locale: "es_CO",
+    locale: "en_US",
     lang: "en",
   },
   tags: {

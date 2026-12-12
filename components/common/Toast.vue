@@ -15,7 +15,7 @@
         <button
           class="button-close"
           type="button"
-          aria-label="Cerrar notificación"
+          aria-label="Close notification"
           @click="hide"
         >
           <SvgoClose width="20" :style="{ color: 'transparent' }"></SvgoClose>

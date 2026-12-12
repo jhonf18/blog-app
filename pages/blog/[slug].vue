@@ -5,18 +5,20 @@ const route = useRoute();
 const requestUrl = useRequestURL();
 const { getPostBySlug } = useFetchPost();
 
-const { post, error } = await getPostBySlug(
-  route.params.slug as string,
-  {
-    server: true,
-  },
-  true,
-);
+const slug = route.params.slug as string;
+
+// The post loaded by the server is sent with the page, so the browser does not ask for it again
+const { data } = await useAsyncData(`post-${slug}`, async () => {
+  const { post, error } = await getPostBySlug(slug, {}, true);
+
+  return { post: post.value, statusCode: error?.statusCode };
+});
+const post = computed(() => data.value?.post);
 
 if (!post.value) {
   // Fatal, so the error page is also shown when navigating in the browser
   throw createError({
-    statusCode: error?.statusCode ?? 404,
+    statusCode: data.value?.statusCode ?? 404,
     statusMessage: "Post Not Found",
     fatal: true,
   });

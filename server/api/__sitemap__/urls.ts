@@ -1,6 +1,7 @@
 import type { IPostWithTotals } from "~/types/composables/IFetchPost";
+import { courses } from "~/utils/content/courses";
 
-// Public posts of the sitemap, the static pages are added by the module
+// Public posts and courses of the sitemap, the static pages are added by the module
 export default defineSitemapEventHandler(async () => {
   const { public: config } = useRuntimeConfig();
 
@@ -9,8 +10,11 @@ export default defineSitemapEventHandler(async () => {
     { baseURL: config.apiBaseUrl as string }
   );
 
-  return response.result.data.map((post) => ({
-    loc: `/blog/${post.slug}`,
-    lastmod: post.updatedAt ?? post.createdAt,
-  }));
+  return [
+    ...response.result.data.map((post) => ({
+      loc: `/blog/${post.slug}`,
+      lastmod: post.updatedAt ?? post.createdAt,
+    })),
+    ...courses.map((course) => ({ loc: `/teaching/${course.slug}` })),
+  ];
 });

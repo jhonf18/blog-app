@@ -29,3 +29,28 @@ export type IProject = {
   url?: string;
   repositoryUrl?: string;
 };
+
+export type ICourseMaterialType = "exam" | "exercises" | "notes" | "other";
+
+export type ICourseMaterial = {
+  title: string; // "Midterm 1"
+  type: ICourseMaterialType;
+  // Semester, for example "2025-1"
+  term: string;
+  // External link to the file (Drive, GitHub...)
+  url: string;
+  solutionUrl?: string;
+  // ISO date, for example "2025-03-05"
+  date?: string;
+  description?: string;
+};
+
+export type ICourse = {
+  // Part of the address of the course, it cannot be repeated
+  slug: string;
+  title: string; // "Calculus I"
+  institution: string; // "UIS", "UTS"
+  description: string;
+  tags: string[];
+  materials: ICourseMaterial[];
+};

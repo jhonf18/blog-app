@@ -9,12 +9,6 @@ const urlImage =
   "https://res.cloudinary.com/dsvy4oeqc/image/upload/v1674192461/educate-cancer/screenshot-index-lscc_kjhaay.png";
 const typeImage = "image/png";
 
-export const imageMetadata = {
-  url: urlImage,
-  type: typeImage,
-  widthImage: 1280,
-  heightImage: 720,
-};
 export const metadata = {
   settings: {
     robots: "index, follow",

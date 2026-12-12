@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { isSignedIn, user } = useUser();
+const { isSignedIn } = useUser();
 
 // The navigation is shown in a menu in small screens
 const menuOpen = ref(false);

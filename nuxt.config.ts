@@ -34,7 +34,6 @@ export default defineNuxtConfig({
     "nuxt-link-checker",
     "@nuxt/icon",
     "nuxt-svgo",
-    "@pinia/nuxt",
   ],
   css: [
     "~/assets/css/main.css",
@@ -94,8 +93,5 @@ export default defineNuxtConfig({
     // Applies to all the user agents
     disallow: metadata.settings.disallow,
     sitemap: `${process.env.BASE_APP_URL}/sitemap.xml`,
-  },
-  pinia: {
-    storesDirs: ["./stores/**"],
   },
 });

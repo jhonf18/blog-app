@@ -68,7 +68,7 @@ const onClosedModalToSetLink = (from?: string) => {
       :class="{ 'is-active': editor.isActive('paragraph') }"
       title="Paragraph"
     >
-      <Icon name="ph:paragraph"></Icon>
+      <Icon name="tabler:pilcrow"></Icon>
     </button>
     <button
       class="mr-2"

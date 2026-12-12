@@ -1,4 +1,4 @@
-import { linkedExternalResources } from "./utils/config/linkedExternalResources";
+import { linkedResources } from "./utils/config/linkedResources";
 import { metadata } from "./utils/metadata/metadata";
 import metadataStatic from "./utils/metadata/metadataStatic";
 
@@ -21,7 +21,7 @@ export default defineNuxtConfig({
         lang: metadata.settings.lang,
       },
       meta: [...metadataStatic()],
-      link: [...(linkedExternalResources as any)],
+      link: [...(linkedResources as any)],
     },
   },
   components: [{ path: "~/components", pathPrefix: false }],
@@ -31,7 +31,7 @@ export default defineNuxtConfig({
     "@nuxtjs/sitemap",
     "@nuxtjs/robots",
     "nuxt-link-checker",
-    "nuxt-icon",
+    "@nuxt/icon",
     "nuxt-svgo",
     "@pinia/nuxt",
   ],
@@ -45,6 +45,14 @@ export default defineNuxtConfig({
       tailwindcss: {},
       autoprefixer: {},
     },
+  },
+  // The icons are served by the site, so the visitors are not asked to a third party
+  icon: {
+    mode: "svg",
+    serverBundle: { collections: ["tabler"] },
+    // The icons written in the components are included in the JavaScript
+    clientBundle: { scan: true },
+    fallbackToApi: false,
   },
   tiptap: {
     prefix: "Tiptap",

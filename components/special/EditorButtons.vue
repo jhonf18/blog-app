@@ -211,7 +211,7 @@ const onClosedModalToSetLink = (from?: string) => {
     </button>
   </div>
   <TiptapBubbleMenu v-if="editor" :editor="editor" :keep-in-bounds="true">
-    <div class="bg-primary-dark text-white p-1.5 rounded" v-if="editor">
+    <div class="bg-white text-primary-ink border border-primary shadow-md p-1.5 rounded" v-if="editor">
       <button
         @click="editor.chain().toggleBold().run()"
         :disabled="!editor.can().chain().focus().toggleBold().run()"

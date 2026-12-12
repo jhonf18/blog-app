@@ -1,3 +1,5 @@
+import { THEME } from "../config/theme";
+
 const link = process.env.BASE_APP_URL;
 const app = "Math Dev";
 const description = "This is my personal blog";
@@ -17,7 +19,7 @@ export const metadata = {
   settings: {
     robots: "index, follow",
     disallow: "/admin", //  separate pages with commas
-    color: "#FF9431",
+    color: THEME.primary.DEFAULT,
     locale: "es_CO",
     lang: "en",
   },

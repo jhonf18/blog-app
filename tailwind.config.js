@@ -1,6 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 
 import colors from "tailwindcss/colors";
+import { THEME } from "./utils/config/theme";
 
 // TODO: Fix de fonts, use different fonts for different styles
 const FONTS = [
@@ -35,30 +36,15 @@ module.exports = {
       current: "currentColor",
       black: colors.black,
       white: colors.white,
-      gray: colors.gray,
+      // Grays with a bit of blue, to match the main color
+      gray: colors.slate,
       green: colors.green,
       red: colors.red,
       yellow: colors.yellow,
       blue: colors.blue,
     },
     extend: {
-      colors: {
-        primary: {
-          light: "#4f5559",
-          DEFAULT: "#393e41",
-          dark: "#2c3032",
-        },
-        secondary: {
-          light: "#fe634b",
-          DEFAULT: "#e94f37",
-          dark: "#d43e26",
-        },
-        tertiary: {
-          light: "#f5f6ec",
-          DEFAULT: "#f6f7eb",
-          dark: "#d9d9d5",
-        },
-      },
+      colors: THEME,
       fontFamily: {
         sans: FONTS,
         serif: FONTS,

@@ -1,4 +1,5 @@
 import { linkedResources } from "./utils/config/linkedResources";
+import { THEME } from "./utils/config/theme";
 import { metadata } from "./utils/metadata/metadata";
 import metadataStatic from "./utils/metadata/metadataStatic";
 
@@ -45,6 +46,10 @@ export default defineNuxtConfig({
       tailwindcss: {},
       autoprefixer: {},
     },
+  },
+  clerk: {
+    // Colors of the login and account windows. They have white text on this one
+    appearance: { variables: { colorPrimary: THEME.secondary.DEFAULT } },
   },
   // The icons are served by the site, so the visitors are not asked to a third party
   icon: {

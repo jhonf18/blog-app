@@ -22,7 +22,7 @@ const { items } = defineProps<IBreadcrumbProps>();
           v-if="!item.current"
           :to="item.to"
           :class="{ 'ms-1': index !== 0 }"
-          class="inline-flex items-center text-sm font-medium text-gray-700 hover:text-blue-700"
+          class="inline-flex items-center text-sm font-medium text-gray-700 hover:text-secondary"
         >
           {{ item.name }}
         </nuxt-link>

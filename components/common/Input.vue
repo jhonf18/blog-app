@@ -17,7 +17,7 @@
           :type="type"
           :name="name"
           :placeholder="placeholder"
-          class="px-4 border border-gray-300 w-full rounded focus:outline-none focus:border-gray-400"
+          class="px-4 border border-gray-300 w-full rounded focus:outline-none focus:border-primary-dark"
           :class="{
             'py-2.5 text-sm': size === 'md',
             'py-4 text-base': size === 'lg',
@@ -41,7 +41,7 @@
             :autocomplete="autocomplete"
             :type="type"
             :placeholder="placeholder"
-            class="px-4 w-full rounded border border-gray-300 focus:outline-none focus:border-gray-400"
+            class="px-4 w-full rounded border border-gray-300 focus:outline-none focus:border-primary-dark"
             :class="{
               'py-2.5 text-sm': size === 'md',
               'py-4 text-base': size === 'lg',

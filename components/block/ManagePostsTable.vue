@@ -110,7 +110,7 @@ const onCloseModalSetVisibility = (from?: string) => {
           <button
             v-if="column.key"
             type="button"
-            class="flex items-center gap-1 uppercase font-bold hover:text-primary"
+            class="flex items-center gap-1 uppercase font-bold hover:text-secondary"
             :title="`Sort by ${column.label.toLowerCase()}`"
             @click="sortBy(column.key)"
           >
@@ -158,7 +158,7 @@ const onCloseModalSetVisibility = (from?: string) => {
         <td class="py-4 px-2 text-gray-900">{{ post.totalShares }}</td>
         <td class="py-4 px-2 text-gray-900">
           <span
-            class="cursor-pointer hover:text-primary transition-colors duration-200"
+            class="cursor-pointer hover:text-secondary transition-colors duration-200"
             @click="openModalSetVisibility(post)"
             :title="
               post.visible
@@ -188,7 +188,7 @@ const onCloseModalSetVisibility = (from?: string) => {
             <Icon
               name="tabler:eye"
               size="20"
-              class="hover:text-primary transition-colors duration-200"
+              class="hover:text-secondary transition-colors duration-200"
             ></Icon>
           </nuxt-link>
         </td>
@@ -197,7 +197,7 @@ const onCloseModalSetVisibility = (from?: string) => {
             <Button
               :to="`${ROUTES.edit}${post.slug}`"
               size="xs"
-              variant="outline-primary"
+              variant="outline-secondary"
               class="mr-2"
             >
               Edit

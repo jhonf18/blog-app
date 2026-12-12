@@ -52,7 +52,7 @@ const formattedDate = formatDate(post.updatedAt ?? post.createdAt);
       </div>
       <div>
         <p
-          class="mb-3 mt-2 font-normal line-clamp-3 text-gray-700 dark:text-gray-400"
+          class="mb-3 mt-2 font-normal line-clamp-3 text-gray-700"
         >
           {{ post.metadataDescription }}
         </p>

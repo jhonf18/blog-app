@@ -30,29 +30,23 @@
 /* ------------ variant styles --------- */
 
 .button-default {
-  @apply bg-gray-300 hover:bg-gray-400;
+  @apply bg-gray-200 hover:bg-gray-300;
 }
 
 .button-outline {
-  @apply border border-gray-300 hover:bg-gray-400 hover:border-gray-400;
+  @apply border border-gray-300 hover:bg-primary-light hover:border-primary;
 }
 
 .button-success,
 .button-danger,
 .button-info,
-.button-primary,
-.button-secondary,
-.button-tertiary,
 .button-warning {
   color: #fff;
 }
 
 .button-outline-danger,
 .button-outline-info,
-.button-outline-primary,
 .button-outline-success,
-.button-outline-secondary,
-.button-outline-tertiary,
 .button-outline-warning {
   @apply hover:text-white;
 }
@@ -82,32 +76,24 @@
   @apply border border-blue-600 hover:bg-blue-700 hover:border-blue-700 text-blue-600;
 }
 
-/* --- variant primary  ----- */
-.button-primary {
-  @apply bg-primary hover:bg-primary-light;
-}
-.button-outline-primary {
-  @apply border border-primary hover:border-primary hover:bg-primary text-primary;
-}
-
-/* --- variant secondary ---- */
-
+/* --- variants primary and secondary ---- */
+.button-primary,
 .button-secondary {
-  @apply bg-secondary hover:bg-secondary-light;
+  @apply bg-primary hover:bg-primary-dark text-primary-ink;
 }
-
+.button-outline-primary,
 .button-outline-secondary {
-  @apply border border-secondary hover:border-secondary hover:bg-secondary text-secondary;
+  @apply border border-primary-dark hover:bg-primary-light text-secondary;
 }
 
 /* --- variant tertiary ---- */
 
 .button-tertiary {
-  @apply bg-tertiary hover:bg-tertiary-light;
+  @apply bg-tertiary hover:bg-tertiary-dark text-primary-ink;
 }
 
 .button-outline-tertiary {
-  @apply border border-tertiary hover:border-tertiary hover:bg-tertiary text-tertiary;
+  @apply border border-tertiary-dark hover:bg-tertiary text-primary-ink;
 }
 
 /* ---- variant warning ----- */

@@ -129,7 +129,7 @@ defineExpose({
 }
 
 .toast-default .toast-icon {
-  @apply text-primary;
+  @apply text-secondary;
 }
 
 .button-close {

@@ -3,19 +3,23 @@
   @apply max-w-6xl mx-auto mb-4 sticky;
 
   .editor-buttons {
-    @apply flex items-center justify-between w-full px-2 py-2 border-x border-t rounded-t bg-primary-light text-white;
+    @apply flex items-center justify-between w-full px-2 py-2 border-x border-t rounded-t bg-primary-light text-primary-ink;
 
     .is-active {
-      @apply bg-gray-100 font-bold p-1 rounded-sm text-black;
+      @apply bg-primary font-bold p-1 rounded-sm;
     }
 
     button {
-      @apply hover:bg-gray-50 hover:text-gray-800 p-1 rounded-sm transition-all duration-100;
+      @apply hover:bg-white p-1 rounded-sm transition-all duration-100;
     }
   }
 
   .bubble-menu-button {
     @apply mr-2 hover:bg-primary-light w-6 h-6 text-lg leading-4 rounded;
+
+    &.is-active {
+      @apply bg-primary;
+    }
   }
 }
 
